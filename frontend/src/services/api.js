@@ -59,6 +59,14 @@ export const api = {
 
     fusion: (noradId, params = {}) =>
         client.get(`/fusion/${noradId}`, { params }),
+    fusionValidation: (noradId, params = {}) =>
+        client.get(
+            `/fusion/${noradId}/validation`,
+            {
+                params,
+                timeout: 600000,
+            }
+        ),
 
     // CONJUNCTION ASSESSMENT
 

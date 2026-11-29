@@ -1,4 +1,4 @@
-
+import FusionCharts from "../components/fusion/FusionCharts";
 import {
     Activity,
     Play,
@@ -14,7 +14,7 @@ import {
     Radio,
 } from "lucide-react";
 import useMissionContext from "../context/useMissionContext";
-
+import FusionValidation from "../components/fusion/FusionValidation";
 
 
 import useSensorFusion from "../hooks/useSensorFusion";
@@ -484,6 +484,12 @@ export default function Fusion() {
             {/* PERFORMANCE METRICS */}
 
             <FusionMetrics result={result} />
+            <FusionCharts result={result} />
+            <FusionValidation
+                key={noradId}
+                noradId={noradId}
+                config={config}
+            />
 
             {/* SENSOR CONFIGURATION */}
 
