@@ -693,6 +693,12 @@ def run_fusion(
         )
 
         results.append({
+            "measurements": {
+                "lidar": reading["lidar"],
+                "radar": reading["radar"],
+                "optical": reading["optical"],
+                "reference": reading["reference"]
+    },
             "timestamp": reading["timestamp"],
             "elapsed_seconds": (
                 current_time
