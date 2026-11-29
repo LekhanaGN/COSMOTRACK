@@ -38,6 +38,9 @@ export default function Alerts() {
             alert.title,
             alert.description,
             alert.norad_id,
+            alert.category,
+            alert.severity,
+            JSON.stringify(alert.details ?? {}),
         ].join(" ").toLowerCase();
 
         return (
