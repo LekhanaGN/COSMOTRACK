@@ -110,6 +110,91 @@ def get_state(norad_id, at_time=None):
         "method": "SGP4"
     }
 
+def get_bulk_states(at_time=None):
+    """
+    Propagate all catalogue objects at a common UTC timestamp.
+
+    Positions are SGP4 predictions, not physical
+    sensor measurements.
+    """
+
+    if at_time is None:
+        at_time = datetime.now(timezone.utc)
+
+    if (
+        at_time.tzinfo is None
+        or at_time.utcoffset() is None
+    ):
+        raise ValueError(
+            "Propagation timestamp must be timezone-aware"
+        )
+
+    at_time = at_time.astimezone(timezone.utc)
+
+    satellites = get_satellites()
+
+    objects = []
+    failures = []
+
+    for norad_id in satellites:
+
+        try:
+            state = get_state(
+                norad_id,
+                at_time=at_time
+            )
+
+            coordinates = np.asarray([
+                *state["earth_fixed_position_km"],
+                state["latitude_deg"],
+                state["longitude_deg"],
+                state["altitude_km"],
+                state["speed_km_s"]
+            ])
+
+            if not np.isfinite(coordinates).all():
+                raise ValueError(
+                    "Invalid propagated coordinates"
+                )
+
+            objects.append(state)
+
+        except (ValueError, ArithmeticError) as exc:
+            failures.append({
+                "id": norad_id,
+                "reason": str(exc)
+            })
+
+    return {
+        "timestamp": at_time.isoformat(),
+
+        "total": len(satellites),
+        "successful": len(objects),
+        "failed": len(failures),
+
+        "coverage_percent": round(
+            len(objects) / max(len(satellites), 1) * 100,
+            2
+        ),
+
+        "status": (
+            "OPERATIONAL"
+            if objects and not failures
+            else "DEGRADED"
+            if objects
+            else "UNAVAILABLE"
+        ),
+
+        "source": "CelesTrak",
+        "method": "SGP4",
+
+        "position_frame": "GCRS",
+        "earth_fixed_frame": "ITRS",
+
+        "objects": objects,
+        "failures": failures
+    }
+
 
 def get_trajectory(
     norad_id,

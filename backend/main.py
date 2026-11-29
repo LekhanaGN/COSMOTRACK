@@ -11,6 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from fastapi.responses import JSONResponse
 
+from datetime import datetime
+from backend.fusion_validation import run_fusion_validation
+
 from backend.mission import (
     get_mission_overview,
     get_mission_alerts,
@@ -28,7 +31,8 @@ from backend.sensors import (
 from backend.orbit import (
     list_satellites,
     get_state,
-    get_trajectory
+    get_trajectory,
+    get_bulk_states
 )
 from backend.fusion import run_fusion
 from backend.collision import (
@@ -53,7 +57,7 @@ from backend.scheduler import (
     UNCERTAINTY_REFERENCE_KM
 )
 
-from datetime import datetime, timezone
+from datetime import  timezone
 from functools import lru_cache
 from typing import Literal
 
@@ -234,6 +238,26 @@ def satellites():
         "total": len(objects),
         "objects": objects
     }
+
+@app.get(
+    "/api/satellites/positions",
+    tags=["Satellite Tracking"]
+)
+def satellite_positions():
+    """
+    Return all propagated catalogue positions
+    at a common UTC timestamp.
+    """
+
+    result = get_bulk_states()
+
+    if result["successful"] == 0:
+        raise HTTPException(
+            status_code=503,
+            detail="No orbital positions available"
+        )
+
+    return result
 
 
 @app.get("/api/satellites/{norad_id}")
@@ -456,6 +480,36 @@ def fusion_metrics(norad_id: int):
 
     except ValueError as exc:
 
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc)
+        ) from exc
+
+
+@app.get("/api/fusion/{norad_id}/validation")
+def fusion_validation(
+    norad_id: int,
+    duration: int = Query(300, ge=30, le=900),
+    step: int = Query(10, ge=5, le=60),
+    seed: int = Query(42, ge=0),
+    start_time: datetime | None = None
+):
+    try:
+        return run_fusion_validation(
+            norad_id=norad_id,
+            duration_seconds=duration,
+            step_seconds=step,
+            seed=seed,
+            start_time=start_time
+        )
+
+    except KeyError as exc:
+        raise HTTPException(
+            status_code=404,
+            detail="Satellite not found"
+        ) from exc
+
+    except ValueError as exc:
         raise HTTPException(
             status_code=422,
             detail=str(exc)

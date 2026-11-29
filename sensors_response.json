@@ -1,0 +1,1727 @@
+{
+    "id":  25544,
+    "name":  "ISS (ZARYA)",
+    "station":  {
+                    "name":  "Bengaluru Observation Station",
+                    "latitude_deg":  12.9716,
+                    "longitude_deg":  77.5946,
+                    "elevation_m":  920.0,
+                    "minimum_elevation_deg":  10.0
+                },
+    "start_time":  "2026-11-29T14:45:13.153031+00:00",
+    "duration_seconds":  300,
+    "step_seconds":  10,
+    "noise_multiplier":  1.0,
+    "dropout_sensor":  null,
+    "total_samples":  31,
+    "visible_samples":  31,
+    "simulated":  true,
+    "reference_source":  "CelesTrak + SGP4",
+    "measurements":  [
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:45:13.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:45:13.153031+00:00",
+                                               "range_km":  1446.2010259027118,
+                                               "range_rate_km_s":  -6.690001884511165,
+                                               "azimuth_deg":  332.11857044000766,
+                                               "elevation_deg":  10.546275473846586,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6173.949267157085,
+                                                                           763.8387451597023,
+                                                                           1406.2832685936978
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.055697110267448224,
+                                                                             0.44993998410877695,
+                                                                             0.00013478099604199992
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1446.2040730735093,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1446.0970274920878,
+                                           "range_rate_km_s":  -6.682497372553101,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  332.13738173433546,
+                                             "elevation_deg":  10.50725477007351,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6235.0408557807295,
+                                                                         101.06001723083158,
+                                                                         2690.2184628019113
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           2.1632892739111944,
+                                                                           5.222657981820041,
+                                                                           -5.17722390401757
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:45:23.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:45:23.153031+00:00",
+                                               "range_km":  1379.4816285798004,
+                                               "range_rate_km_s":  -6.65288520862865,
+                                               "azimuth_deg":  332.6691700224987,
+                                               "elevation_deg":  11.69114807345382,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6173.39065564982,
+                                                                           768.3379416373887,
+                                                                           1406.2846204588698
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05602519570705533,
+                                                                             0.4498992493926866,
+                                                                             0.0001356456819148817
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1379.4686067847317,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1379.4944126201171,
+                                           "range_rate_km_s":  -6.656047634552086,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  332.6688339993486,
+                                             "elevation_deg":  11.674087194902347,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6256.276514154234,
+                                                                         153.27906688372678,
+                                                                         2638.2757237692485
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           2.0837892660640835,
+                                                                           5.2210392137744,
+                                                                           -5.2112342140688
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:45:33.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:45:33.153031+00:00",
+                                               "range_km":  1313.1656331331421,
+                                               "range_rate_km_s":  -6.60912089532252,
+                                               "azimuth_deg":  333.278911504524,
+                                               "elevation_deg":  12.918909540124606,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6172.828763436908,
+                                                                           772.8367295717146,
+                                                                           1406.2859809704764
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05635325135529743,
+                                                                             0.4498582754429372,
+                                                                             0.00013651029568685917
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1313.1744271128907,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1313.243412326685,
+                                           "range_rate_km_s":  -6.608460588346908,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  333.30145632866333,
+                                             "elevation_deg":  12.928259726969646,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6276.715843670753,
+                                                                         205.47860581672546,
+                                                                         2585.9962055644955
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           2.0040251916580885,
+                                                                           5.21875591752129,
+                                                                           -5.244578825727768
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:45:43.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:45:43.153031+00:00",
+                                               "range_km":  1247.326027739508,
+                                               "range_rate_km_s":  -6.557354962259698,
+                                               "azimuth_deg":  333.9582616801552,
+                                               "elevation_deg":  14.241705255122636,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6172.263590817139,
+                                                                           777.33510657046,
+                                                                           1406.287350127794
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05668127703773167,
+                                                                             0.44981706228131646,
+                                                                             0.00013737483689809247
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1247.317434814879,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1247.3629028179162,
+                                           "range_rate_km_s":  -6.566943788267988,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  333.9758306861813,
+                                             "elevation_deg":  14.24070673690291,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6296.3562547009005,
+                                                                         257.6519901751344,
+                                                                         2533.3865865663133
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.9240072680459186,
+                                                                           5.215808405238393,
+                                                                           -5.277253478883374
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:45:53.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:45:53.153031+00:00",
+                                               "range_km":  1182.051037341162,
+                                               "range_rate_km_s":  -6.4958783621564065,
+                                               "azimuth_deg":  334.7202573638827,
+                                               "elevation_deg":  15.673931156159492,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6171.695138091038,
+                                                                           781.8330702416164,
+                                                                           1406.288727930094
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05700927257993053,
+                                                                             0.4497756099297397,
+                                                                             0.00013823930508902096
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1182.0491887175267,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1181.9829443867218,
+                                           "range_rate_km_s":  -6.483652948769667,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  334.7171667742413,
+                                             "elevation_deg":  15.66536459971623,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6315.195259959734,
+                                                                         309.79257965612027,
+                                                                         2480.453587321236
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.843745745839703,
+                                                                           5.212197075091866,
+                                                                           -5.309254000222635
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:46:03.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:46:03.153031+00:00",
+                                               "range_km":  1117.448194237433,
+                                               "range_rate_km_s":  -6.422517717293737,
+                                               "azimuth_deg":  335.5813293785418,
+                                               "elevation_deg":  17.232688690665,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6171.123405560884,
+                                                                           786.3306181933905,
+                                                                           1406.2901143766462
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05733723780748245,
+                                                                             0.4497339184102491,
+                                                                             0.00013910369979988247
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1117.444672901928,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1117.5014251559883,
+                                           "range_rate_km_s":  -6.418863276650097,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  335.5895840307737,
+                                             "elevation_deg":  17.241305110725158,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6333.23047483152,
+                                                                         361.89373836797773,
+                                                                         2427.203969675443
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.7632509075506198,
+                                                                           5.207922411207129,
+                                                                           -5.34057630381222
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:46:13.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:46:13.153031+00:00",
+                                               "range_km":  1053.6496765444372,
+                                               "range_rate_km_s":  -6.334489231170276,
+                                               "azimuth_deg":  336.56245699385533,
+                                               "elevation_deg":  18.93830747491556,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6170.548393530692,
+                                                                           790.8277480342066,
+                                                                           1406.291509466712
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05766517254599149,
+                                                                             0.44969198774501395,
+                                                                             0.00013996802057094997
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  1053.6710930204458,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  1053.6090350427987,
+                                           "range_rate_km_s":  -6.339611658460992,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  336.5461815392904,
+                                             "elevation_deg":  18.950627063367072,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6350.459617683531,
+                                                                         413.9488356911507,
+                                                                         2373.6445358935375
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.6825330662155011,
+                                                                           5.202984983625162,
+                                                                           -5.371216391672222
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:46:23.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:46:23.153031+00:00",
+                                               "range_km":  990.8193404954258,
+                                               "range_rate_km_s":  -6.228203803427013,
+                                               "azimuth_deg":  337.6908132076969,
+                                               "elevation_deg":  20.814911980854646,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6169.970102306226,
+                                                                           795.3244573727408,
+                                                                           1406.2929131995493
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.057993076621080136,
+                                                                             0.4496498179563312,
+                                                                             0.00014083226694285996
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  990.830630218353,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  990.8079457496602,
+                                           "range_rate_km_s":  -6.236605368196638,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  337.6743235833831,
+                                             "elevation_deg":  20.82792383661114,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6366.8805101628295,
+                                                                         465.9512471358303,
+                                                                         2319.7821277805256
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.6016025640260596,
+                                                                           5.197385448248447,
+                                                                           -5.401170354332372
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:46:33.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:46:33.153031+00:00",
+                                               "range_km":  929.1620039673867,
+                                               "range_rate_km_s":  -6.099009204048563,
+                                               "azimuth_deg":  339.0021526180067,
+                                               "elevation_deg":  22.890964161362305,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6169.3885321949765,
+                                                                           799.820743817981,
+                                                                           1406.294325574414
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.058320949858393756,
+                                                                             0.449607409066623,
+                                                                             0.00014169643845596413
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  929.1694365090987,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  929.2163193942172,
+                                           "range_rate_km_s":  -6.1056643011214495,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  339.006795844468,
+                                             "elevation_deg":  22.89329787754512,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6382.491077481953,
+                                                                         517.89435520138,
+                                                                         2265.62362579087
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.5204697709451604,
+                                                                           5.191124546772335,
+                                                                           -5.430434371380274
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:46:43.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:46:43.153031+00:00",
+                                               "range_km":  868.9356827407065,
+                                               "range_rate_km_s":  -5.94085527794014,
+                                               "azimuth_deg":  340.54434375998943,
+                                               "elevation_deg":  25.199622650628324,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6168.803683506224,
+                                                                           804.3166049787761,
+                                                                           1406.2957465905533
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05864879208356745,
+                                                                             0.44956476109844296,
+                                                                             0.0001425605346505332
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  868.9378696266738,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  869.0228256185013,
+                                           "range_rate_km_s":  -5.938619322452394,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  340.5579220312509,
+                                             "elevation_deg":  25.2009742320181,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6397.28934868945,
+                                                                         569.7715502326243,
+                                                                         2211.175948136076
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.439145083322261,
+                                                                           5.184203106604551,
+                                                                           -5.459004711994744
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:46:53.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:46:53.153031+00:00",
+                                               "range_km":  810.4675953109053,
+                                               "range_rate_km_s":  -5.7458750847386,
+                                               "azimuth_deg":  342.38269655335716,
+                                               "elevation_deg":  27.778577306540882,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6168.215556550947,
+                                                                           808.8120384645704,
+                                                                           1406.297176247213
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05897660312227963,
+                                                                             0.44952187407446775,
+                                                                             0.00014342455506736478
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  810.4704865048922,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  810.5307241334891,
+                                           "range_rate_km_s":  -5.760446642937157,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  342.37630312903,
+                                             "elevation_deg":  27.769169853455026,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6411.273456926571,
+                                                                         621.5762312788753,
+                                                                         2156.44604988601
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.3576389224999361,
+                                                                           5.176622040772484,
+                                                                           -5.486877735467061
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:47:03.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:47:03.153031+00:00",
+                                               "range_km":  754.1747248975489,
+                                               "range_rate_km_s":  -5.503898562023869,
+                                               "azimuth_deg":  344.60814601681363,
+                                               "elevation_deg":  30.66866496276394,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6167.624151641881,
+                                                                           813.3070418849478,
+                                                                           1406.2986145436332
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.059304382800219164,
+                                                                             0.4494787480175028,
+                                                                             0.0001442884992469927
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  754.1683361190665,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  754.1472106724262,
+                                           "range_rate_km_s":  -5.488949148911525,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  344.5908293944998,
+                                             "elevation_deg":  30.68803052985577,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6424.441639670362,
+                                                                         673.3018069465145,
+                                                                         2101.440922065531
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.2759617334201097,
+                                                                           5.1683823478166495,
+                                                                           -5.514049891709199
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:47:13.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:47:13.153031+00:00",
+                                               "range_km":  700.5893027488146,
+                                               "range_rate_km_s":  -5.20197546882028,
+                                               "azimuth_deg":  347.35000845783173,
+                                               "elevation_deg":  33.909908680862884,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6167.029469093505,
+                                                                           817.8016128496715,
+                                                                           1406.3000614790494
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.059632130943087724,
+                                                                             0.44943538295047986,
+                                                                             0.00014515236672989519
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  700.5724740510984,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  700.555814245816,
+                                           "range_rate_km_s":  -5.20034793816923,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  347.3617329044589,
+                                             "elevation_deg":  33.92413321245874,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6436.792238962487,
+                                                                         724.9416962569172,
+                                                                         2046.1675907451242
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.1941239832195285,
+                                                                           5.159485111672528,
+                                                                           -5.54051772174957
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:47:23.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:47:23.153031+00:00",
+                                               "range_km":  650.3882331949478,
+                                               "range_rate_km_s":  -4.824114866470143,
+                                               "azimuth_deg":  350.7959577488555,
+                                               "elevation_deg":  37.5324337869035,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6166.431509222042,
+                                                                           822.2957489687587,
+                                                                           1406.3015170526915
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.05995984737660568,
+                                                                             0.44939177889645876,
+                                                                             0.00014601615705677826
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  650.3961666672998,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  650.353360687723,
+                                           "range_rate_km_s":  -4.8287383843967895,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  350.8131172664807,
+                                             "elevation_deg":  37.52860770040587,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6448.323701624458,
+                                                                         776.4893294981464,
+                                                                         1990.633116126614
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.1121361598246755,
+                                                                           5.149931501538514,
+                                                                           -5.56627785821566
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:47:33.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:47:33.153031+00:00",
+                                               "range_km":  604.4223019617068,
+                                               "range_rate_km_s":  -4.351691197764937,
+                                               "azimuth_deg":  355.22268218579586,
+                                               "elevation_deg":  41.537765419345945,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6165.830272345455,
+                                                                           826.7894478524581,
+                                                                           1406.3029812637867
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.060287531926510214,
+                                                                             0.4493479358786255,
+                                                                             0.0001468798697682901
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  604.4095450984735,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  604.3089732403065,
+                                           "range_rate_km_s":  -4.360885720624953,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  355.2326254006769,
+                                             "elevation_deg":  41.54061393406736,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6459.034579457973,
+                                                                         827.9381490759548,
+                                                                         1934.8445916265428
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           1.0300087705435947,
+                                                                           5.13972277173217,
+                                                                           -5.591327025802348
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:47:43.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:47:43.153031+00:00",
+                                               "range_km":  563.7347883410752,
+                                               "range_rate_km_s":  -3.7653236138861477,
+                                               "azimuth_deg":  1.0389643178208716,
+                                               "elevation_deg":  45.863421386388374,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6165.225758783452,
+                                                                           831.2827071112649,
+                                                                           1406.3044541115569
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06061518441855648,
+                                                                             0.44930385392029404,
+                                                                             0.0001477435044051891
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  563.7416931946159,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  563.6920630764415,
+                                           "range_rate_km_s":  -3.7637382169753804,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  1.0514761257002183,
+                                             "elevation_deg":  45.85723445559397,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6468.923529431982,
+                                                                         879.2816103665634,
+                                                                         1878.8091429511048
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.94775234064822,
+                                                                           5.128860261532927,
+                                                                           -5.61566204172864
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:47:53.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:47:53.153031+00:00",
+                                               "range_km":  529.549397807614,
+                                               "range_rate_km_s":  -3.049313695478545,
+                                               "azimuth_deg":  8.828522648483817,
+                                               "elevation_deg":  50.32246130512543,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6164.617968857466,
+                                                                           835.7755243560014,
+                                                                           1406.3059355952182
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06094280467852355,
+                                                                             0.4492595330449033,
+                                                                             0.00014860706050837618
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  529.5539655599896,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  529.4832052135074,
+                                           "range_rate_km_s":  -3.0529442339441957,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  8.820887890603851,
+                                             "elevation_deg":  50.298544512213645,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6477.989313854932,
+                                                                         930.5131825646624,
+                                                                         1822.5339271695768
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.865377411957647,
+                                                                           5.117345395012439,
+                                                                           -5.639279816179544
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:48:03.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:48:03.153031+00:00",
+                                               "range_km":  503.19777399480836,
+                                               "range_rate_km_s":  -2.199283969355548,
+                                               "azimuth_deg":  19.320578529130337,
+                                               "elevation_deg":  54.51870115846567,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6164.006902890723,
+                                                                           840.2678971973461,
+                                                                           1406.3074257139842
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.061270392532179925,
+                                                                             0.4492149732760235,
+                                                                             0.0001494705376183966
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  503.2026437196162,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  503.1508337607881,
+                                           "range_rate_km_s":  -2.199159028168271,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  19.330193462308454,
+                                             "elevation_deg":  54.527631781986265,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6486.230800533202,
+                                                                         981.6263495289743,
+                                                                         1766.0261317828051
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.7828945414179443,
+                                                                           5.1051796808519025,
+                                                                           -5.662177352734713
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:48:13.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:48:13.153031+00:00",
+                                               "range_km":  485.9595920766333,
+                                               "range_rate_km_s":  -1.2314650704929806,
+                                               "azimuth_deg":  33.0652206969025,
+                                               "elevation_deg":  57.78512106439508,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6163.392561208141,
+                                                                           844.7598232466322,
+                                                                           1406.3089244670616
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.061597947805341835,
+                                                                             0.4491701746373482,
+                                                                             0.00015033393527624295
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  485.96624592772304,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  485.9497435281824,
+                                           "range_rate_km_s":  -1.235698053613422,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  33.06362633268437,
+                                             "elevation_deg":  57.75137437571592,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6493.646962915172,
+                                                                         1032.6146106302033,
+                                                                         1709.292973785656
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.7003142996739748,
+                                                                           5.092364712146594,
+                                                                           -5.684351748784067
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:48:23.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:48:23.153031+00:00",
+                                               "range_km":  478.8225516793224,
+                                               "range_rate_km_s":  -0.18822275850049283,
+                                               "azimuth_deg":  49.55762569501477,
+                                               "elevation_deg":  59.30624802494065,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6162.774944136393,
+                                                                           849.2513001152741,
+                                                                           1406.3104318536555
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.061925470323831534,
+                                                                             0.44912513715269886,
+                                                                             0.00015119725302284462
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  478.8080805545981,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  478.6902817180869,
+                                           "range_rate_km_s":  -0.19819522677650764,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  49.56562117954924,
+                                             "elevation_deg":  59.288138443833446,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6500.236880220994,
+                                                                         1083.4714815918273,
+                                                                         1652.3416987280525
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.6176472696442509,
+                                                                           5.078902166197775,
+                                                                           -5.70580019592853
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:48:33.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:48:33.153031+00:00",
+                                               "range_km":  482.23647089659914,
+                                               "range_rate_km_s":  0.8672413355180779,
+                                               "azimuth_deg":  66.56971710719218,
+                                               "elevation_deg":  58.58352058027701,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6162.154052003902,
+                                                                           853.7423254149226,
+                                                                           1406.3119478729627
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06225295991348837,
+                                                                             0.44907986084602425,
+                                                                             0.00015206049039912317
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  482.23268927105875,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  482.36639372637774,
+                                           "range_rate_km_s":  0.8636786958074637,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  66.58446741856152,
+                                             "elevation_deg":  58.564848226676816,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6505.9997375579305,
+                                                                         1134.1904953321307,
+                                                                         1595.1795797710072
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.5349040450895999,
+                                                                           5.064793804291964,
+                                                                           -5.726519980367326
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:48:43.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:48:43.153031+00:00",
+                                               "range_km":  495.98339330237144,
+                                               "range_rate_km_s":  1.8680447070877195,
+                                               "azimuth_deg":  81.45981812555148,
+                                               "elevation_deg":  55.86651758915416,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6161.5298851408215,
+                                                                           858.2328967574881,
+                                                                           1406.3134725241785
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.0625804164001708,
+                                                                             0.4490343457413999,
+                                                                             0.0001529236469460387
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  495.9813389267928,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  495.88839109688035,
+                                           "range_rate_km_s":  1.864654376328714,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  81.47662428830063,
+                                             "elevation_deg":  55.83197118069031,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6510.9348260219285,
+                                                                         1184.7652028031014,
+                                                                         1537.813916736884
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.4520952291785581,
+                                                                           5.050041471466642,
+                                                                           -5.7465084832719215
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:48:53.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:48:53.153031+00:00",
+                                               "range_km":  519.2419740076285,
+                                               "range_rate_km_s":  2.7631149561226844,
+                                               "azimuth_deg":  93.09932675134185,
+                                               "elevation_deg":  51.92422182224892,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6160.902443879053,
+                                                                           862.723011755115,
+                                                                           1406.3150058064923
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06290783960975427,
+                                                                             0.4489885918630284,
+                                                                             0.00015378672220462577
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  519.246318244064,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  519.2657475678618,
+                                           "range_rate_km_s":  2.7571734565657167,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  93.07040559425408,
+                                             "elevation_deg":  51.925664412403194,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6515.041542783837,
+                                                                         1235.1891738271106,
+                                                                         1480.2520351598841
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.3692314330533655,
+                                                                           5.034647096264525,
+                                                                           -5.765763181144415
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:49:03.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:49:03.153031+00:00",
+                                               "range_km":  550.8062794175942,
+                                               "range_rate_km_s":  3.5271439881635547,
+                                               "azimuth_deg":  101.78172113259231,
+                                               "elevation_deg":  47.508427637832895,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6160.271728552241,
+                                                                           867.2126680201802,
+                                                                           1406.316547719089
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06323522936813107,
+                                                                             0.44894259923523955,
+                                                                             0.00015464971571583545
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  550.8009844905035,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  550.8295470387296,
+                                           "range_rate_km_s":  3.527362509618789,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  101.81375671041873,
+                                             "elevation_deg":  47.50364052528344,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6518.319391162402,
+                                                                         1285.455997929613,
+                                                                         1422.5012853296378
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.2863232743926227,
+                                                                           5.018612690473883,
+                                                                           -5.784281646162955
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:49:13.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:49:13.153031+00:00",
+                                               "range_km":  589.3400909520599,
+                                               "range_rate_km_s":  4.158213412625192,
+                                               "azimuth_deg":  108.23511159874508,
+                                               "elevation_deg":  43.1108002368627,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6159.637739495765,
+                                                                           871.7018631653101,
+                                                                           1406.3180982611484
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06356258550121188,
+                                                                             0.4488963678824898,
+                                                                             0.00015551262702102956
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  589.3298559771337,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  589.3580185155555,
+                                           "range_rate_km_s":  4.160413379464909,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  108.26229535024989,
+                                             "elevation_deg":  43.12750246178099,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6520.767980682134,
+                                                                         1335.559285170892,
+                                                                         1364.5690413329642
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.20338137597214528,
+                                                                           5.001940348856857,
+                                                                           -5.8020615465122525
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:49:23.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:49:23.153031+00:00",
+                                               "range_km":  633.5690944320397,
+                                               "range_rate_km_s":  4.669026783140659,
+                                               "azimuth_deg":  113.10810303804895,
+                                               "elevation_deg":  38.983429608869656,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6159.00047704673,
+                                                                           876.190594803523,
+                                                                           1406.3196574318472
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06388990783493577,
+                                                                             0.44884989782936113,
+                                                                             0.00015637545566115097
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  633.5726631426312,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  633.7154247211616,
+                                           "range_rate_km_s":  4.65713915259743,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  113.09530800739395,
+                                             "elevation_deg":  38.964898090041544,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6522.387027116881,
+                                                                         1385.4926669751949,
+                                                                         1306.4627000919108
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.12041636422396954,
+                                                                           4.9846322488648775,
+                                                                           -5.819100646699816
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:49:33.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:49:33.153031+00:00",
+                                               "range_km":  682.3822408984582,
+                                               "range_rate_km_s":  5.078326851027842,
+                                               "azimuth_deg":  116.86923603479907,
+                                               "elevation_deg":  35.225324013434076,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6158.359941544037,
+                                                                           880.6788605476638,
+                                                                           1406.3212252303565
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06421719619522925,
+                                                                             0.4488031891005669,
+                                                                             0.00015723820117732984
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  682.3783428004267,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  682.2445722837026,
+                                           "range_rate_km_s":  5.084678360495985,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  116.8647915808571,
+                                             "elevation_deg":  35.195907887544024,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6523.176352519141,
+                                                                         1435.249796954037,
+                                                                         1248.1896804007317
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           0.037438867798083315,
+                                                                           4.96669065034208,
+                                                                           -5.835396807857185
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:49:43.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:49:43.153031+00:00",
+                                               "range_km":  734.861557306285,
+                                               "range_rate_km_s":  5.4053287036158135,
+                                               "azimuth_deg":  119.83763029655476,
+                                               "elevation_deg":  31.852941038468003,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6157.716133328276,
+                                                                           885.1666580112184,
+                                                                           1406.3228016558417
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06454445040806567,
+                                                                             0.44875624172094314,
+                                                                             0.00015810086311113307
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  734.851401515473,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  734.89290869103,
+                                           "range_rate_km_s":  5.413709969294757,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  119.8775649143886,
+                                             "elevation_deg":  31.91121828778815,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6523.135885234976,
+                                                                         1484.8243517315987,
+                                                                         1189.7574219548867
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           -0.04554048388446226,
+                                                                           4.948117895214589,
+                                                                           -5.8509479880279605
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:49:53.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:49:53.153031+00:00",
+                                               "range_km":  790.271556889192,
+                                               "range_rate_km_s":  5.667058568453735,
+                                               "azimuth_deg":  122.2290706630313,
+                                               "elevation_deg":  28.843745112259615,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6157.069052741805,
+                                                                           889.6539848076922,
+                                                                           1406.3243867074666
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06487167029941956,
+                                                                             0.4487090557154551,
+                                                                             0.00015896344100353683
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  790.2757009835248,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  790.1726030771888,
+                                           "range_rate_km_s":  5.645738105646422,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  122.23442489227817,
+                                             "elevation_deg":  28.82748629035341,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6522.2656599042975,
+                                                                         1534.2100317617103,
+                                                                         1131.1733843831414
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           -0.1285110620703715,
+                                                                           4.928916407169086,
+                                                                           -5.86575224243953
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:50:03.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:50:03.153031+00:00",
+                                               "range_km":  848.032173789419,
+                                               "range_rate_km_s":  5.877536896486786,
+                                               "azimuth_deg":  124.19127080480231,
+                                               "elevation_deg":  26.15997094060136,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6156.418700128676,
+                                                                           894.1408385512117,
+                                                                           1406.3259803843878
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06519885569531103,
+                                                                             0.4486616311091917,
+                                                                             0.00015982593439598227
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  848.0280202168171,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  847.9709641095129,
+                                           "range_rate_km_s":  5.876128987622622,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  124.21259040941807,
+                                             "elevation_deg":  26.163111911950267,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6520.5658174469145,
+                                                                         1583.4005621446174,
+                                                                         1072.445046273489
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           -0.21146224011823672,
+                                                                           4.909088691317793,
+                                                                           -5.879807723761068
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         },
+                         {
+                             "id":  25544,
+                             "timestamp":  "2026-11-29T14:50:13.153031+00:00",
+                             "visible":  true,
+                             "reference":  {
+                                               "id":  25544,
+                                               "timestamp":  "2026-11-29T14:50:13.153031+00:00",
+                                               "range_km":  907.6886976653606,
+                                               "range_rate_km_s":  6.0478702380237594,
+                                               "azimuth_deg":  125.82731558660424,
+                                               "elevation_deg":  23.76052393650191,
+                                               "visible":  true,
+                                               "station_position_km":  [
+                                                                           6155.765075834727,
+                                                                           898.627216855751,
+                                                                           1406.3275826857569
+                                                                       ],
+                                               "station_velocity_km_s":  [
+                                                                             -0.06552600642174883,
+                                                                             0.4486139679273718,
+                                                                             0.00016068834282989563
+                                                                         ],
+                                               "position_frame":  "GCRS"
+                                           },
+                             "lidar":  {
+                                           "range_km":  907.6871113169901,
+                                           "sigma_range_km":  0.01
+                                       },
+                             "radar":  {
+                                           "range_km":  907.585132290078,
+                                           "range_rate_km_s":  6.031123408576716,
+                                           "sigma_range_km":  0.1,
+                                           "sigma_range_rate_km_s":  0.01
+                                       },
+                             "optical":  {
+                                             "azimuth_deg":  125.81758942842278,
+                                             "elevation_deg":  23.759448285485544,
+                                             "sigma_azimuth_deg":  0.02,
+                                             "sigma_elevation_deg":  0.02
+                                         },
+                             "simulated":  true,
+                             "reference_state":  {
+                                                     "position_km":  [
+                                                                         6518.036605034001,
+                                                                         1632.3896934398751,
+                                                                         1013.5799041971492
+                                                                     ],
+                                                     "velocity_km_s":  [
+                                                                           -0.2943833949418063,
+                                                                           4.888637333851157,
+                                                                           -5.893112682346532
+                                                                       ],
+                                                     "frame":  "GCRS"
+                                                 }
+                         }
+                     ]
+}
