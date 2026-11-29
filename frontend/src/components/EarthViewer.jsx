@@ -69,16 +69,23 @@ const FILTERS = [
 
 export default function EarthViewer({
     height = "600px",
+    selectedId = 25544,
+    onSelectSatellite,
 }) {
     const containerRef = useRef(null);
     const viewerRef = useRef(null);
     const entitiesRef = useRef(new Map());
     const orbitRef = useRef(null);
 
+    const selectionCallbackRef = useRef(
+        onSelectSatellite
+    );
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [selectedId, setSelectedId] = useState(25544);
-    const [tracking, setTracking] = useState(false);
+    const [trackedId, setTrackedId] = useState(null);
+
+    const tracking = trackedId === Number(selectedId);
 
     const [filters, setFilters] = useState({
         SATELLITE: true,
@@ -96,14 +103,25 @@ export default function EarthViewer({
         error: dataError,
         orbitError,
         lastUpdated,
+        performance,
     } = useOrbitalTracking(selectedId);
 
-    // Initialise Cesium only once.
+    // GLOBAL SELECTION CALLBACK
+
+    useEffect(() => {
+        selectionCallbackRef.current =
+            onSelectSatellite;
+    }, [onSelectSatellite]);
+
+    // INITIALISE CESIUM
 
     useEffect(() => {
         let active = true;
         let viewer = null;
         let clickHandler = null;
+        let removeTrackingListener = null;
+
+        const entities = entitiesRef.current;
 
         async function initialiseEarth() {
             try {
@@ -138,8 +156,10 @@ export default function EarthViewer({
                     infoBox: false,
 
                     sceneMode: SceneMode.SCENE3D,
+
                     requestRenderMode: true,
                     maximumRenderTimeChange: Infinity,
+
                     shouldAnimate: false,
                 });
 
@@ -172,10 +192,11 @@ export default function EarthViewer({
                     ),
                 });
 
-                // Bengaluru ground station.
+                // GROUND STATION
 
                 viewer.entities.add({
                     id: "ground-station",
+
                     name: STATION.name,
 
                     position: Cartesian3.fromDegrees(
@@ -186,34 +207,67 @@ export default function EarthViewer({
 
                     point: {
                         pixelSize: 11,
-                        color: OBJECT_COLORS.GROUND_STATION,
+
+                        color:
+                            OBJECT_COLORS.GROUND_STATION,
+
                         outlineColor: Color.WHITE,
                         outlineWidth: 2,
                     },
 
                     label: {
                         text: "BENGALURU STATION",
+
                         font: "11px sans-serif",
+
                         fillColor: Color.WHITE,
                         outlineColor: Color.BLACK,
                         outlineWidth: 3,
-                        style: LabelStyle.FILL_AND_OUTLINE,
-                        verticalOrigin: VerticalOrigin.BOTTOM,
-                        pixelOffset: new Cartesian2(0, -14),
+
+                        style:
+                            LabelStyle.FILL_AND_OUTLINE,
+
+                        verticalOrigin:
+                            VerticalOrigin.BOTTOM,
+
+                        pixelOffset:
+                            new Cartesian2(0, -14),
                     },
                 });
 
-                // Select satellites by clicking markers.
+                // KEEP CAMERA TRACKING STATE SYNCHRONISED
 
-                clickHandler = new ScreenSpaceEventHandler(
-                    viewer.scene.canvas
-                );
+                removeTrackingListener =
+                    viewer.trackedEntityChanged.addEventListener(
+                        (entity) => {
+                            const id = entity?.id;
+
+                            if (
+                                typeof id === "string" &&
+                                id.startsWith("sat-")
+                            ) {
+                                setTrackedId(
+                                    Number(id.slice(4))
+                                );
+                            } else {
+                                setTrackedId(null);
+                            }
+                        }
+                    );
+
+                // SATELLITE MARKER CLICK HANDLER
+
+                clickHandler =
+                    new ScreenSpaceEventHandler(
+                        viewer.scene.canvas
+                    );
 
                 clickHandler.setInputAction(
                     (movement) => {
-                        const picked = viewer.scene.pick(
-                            movement.position
-                        );
+                        const picked =
+                            viewer.scene.pick(
+                                movement.position
+                            );
 
                         const entityId = picked?.id?.id;
 
@@ -229,8 +283,9 @@ export default function EarthViewer({
                                 viewer.trackedEntity =
                                     undefined;
 
-                                setTracking(false);
-                                setSelectedId(noradId);
+                                selectionCallbackRef.current?.(
+                                    noradId
+                                );
                             }
                         }
                     },
@@ -252,8 +307,14 @@ export default function EarthViewer({
 
         initialiseEarth();
 
+        // CLEANUP
+
         return () => {
             active = false;
+
+            if (removeTrackingListener) {
+                removeTrackingListener();
+            }
 
             if (
                 clickHandler &&
@@ -266,13 +327,37 @@ export default function EarthViewer({
                 viewer.destroy();
             }
 
-            entitiesRef.current.clear();
+            entities.clear();
+
             orbitRef.current = null;
             viewerRef.current = null;
         };
     }, []);
 
-    // Add or update satellite markers.
+    // RELEASE CAMERA TRACKING ON GLOBAL SELECTION CHANGE
+
+    useEffect(() => {
+        const viewer = viewerRef.current;
+
+        if (!viewer || viewer.isDestroyed()) {
+            return;
+        }
+
+        const currentTrackedEntity =
+            viewer.trackedEntity;
+
+        if (
+            currentTrackedEntity &&
+            currentTrackedEntity.id !==
+            `sat-${Number(selectedId)}`
+        ) {
+            viewer.trackedEntity = undefined;
+        }
+
+        viewer.scene.requestRender();
+    }, [selectedId]);
+
+    // ADD AND UPDATE SATELLITE MARKERS
 
     useEffect(() => {
         const viewer = viewerRef.current;
@@ -289,95 +374,132 @@ export default function EarthViewer({
         const entities = entitiesRef.current;
         const validIds = new Set();
 
-        objects.forEach((object) => {
-            const position = toCartesian(object);
+        viewer.entities.suspendEvents();
 
-            if (!position) return;
+        try {
+            objects.forEach((object) => {
+                const position = toCartesian(object);
 
-            const id = `sat-${object.id}`;
+                if (!position) return;
 
-            validIds.add(id);
+                const id = `sat-${object.id}`;
 
-            const isSelected =
-                object.id === Number(selectedId);
+                validIds.add(id);
 
-            const color = getObjectColor(object.type);
+                const isSelected =
+                    Number(object.id) ===
+                    Number(selectedId);
 
-            const visible =
-                filters[object.type] !== false;
+                const color = getObjectColor(
+                    object.type
+                );
 
-            let entity = entities.get(id);
+                const visible =
+                    filters[object.type] !== false;
 
-            if (!entity) {
-                entity = viewer.entities.add({
-                    id,
-                    name: object.name,
-                    position,
-                    show: visible,
+                let entity = entities.get(id);
 
-                    point: {
-                        pixelSize: isSelected ? 13 : 7,
-                        color,
-                        outlineColor: isSelected
+                if (!entity) {
+                    entity = viewer.entities.add({
+                        id,
+
+                        name: object.name,
+
+                        position,
+
+                        show: visible,
+
+                        point: {
+                            pixelSize:
+                                isSelected ? 13 : 7,
+
+                            color,
+
+                            outlineColor: isSelected
+                                ? Color.YELLOW
+                                : Color.BLACK,
+
+                            outlineWidth:
+                                isSelected ? 3 : 1,
+
+                            scaleByDistance:
+                                new NearFarScalar(
+                                    1000000,
+                                    1.5,
+                                    50000000,
+                                    0.7
+                                ),
+                        },
+
+                        label: {
+                            text: object.name,
+
+                            show: isSelected,
+
+                            font: "12px sans-serif",
+
+                            fillColor: Color.WHITE,
+
+                            outlineColor: Color.BLACK,
+
+                            outlineWidth: 3,
+
+                            style:
+                                LabelStyle.FILL_AND_OUTLINE,
+
+                            verticalOrigin:
+                                VerticalOrigin.BOTTOM,
+
+                            pixelOffset:
+                                new Cartesian2(0, -16),
+                        },
+                    });
+
+                    entities.set(id, entity);
+                } else {
+                    entity.position = position;
+
+                    entity.show = visible;
+
+                    entity.point.pixelSize =
+                        isSelected ? 13 : 7;
+
+                    entity.point.outlineColor =
+                        isSelected
                             ? Color.YELLOW
-                            : Color.BLACK,
+                            : Color.BLACK;
 
-                        outlineWidth: isSelected ? 3 : 1,
+                    entity.point.outlineWidth =
+                        isSelected ? 3 : 1;
 
-                        scaleByDistance: new NearFarScalar(
-                            1000000,
-                            1.5,
-                            50000000,
-                            0.7
-                        ),
-                    },
-
-                    label: {
-                        text: object.name,
-                        show: isSelected,
-                        font: "12px sans-serif",
-                        fillColor: Color.WHITE,
-                        outlineColor: Color.BLACK,
-                        outlineWidth: 3,
-                        style: LabelStyle.FILL_AND_OUTLINE,
-                        verticalOrigin: VerticalOrigin.BOTTOM,
-                        pixelOffset: new Cartesian2(0, -16),
-                    },
-                });
-
-                entities.set(id, entity);
-            } else {
-                entity.position = position;
-                entity.show = visible;
-
-                entity.point.pixelSize =
-                    isSelected ? 13 : 7;
-
-                entity.point.outlineColor =
-                    isSelected
-                        ? Color.YELLOW
-                        : Color.BLACK;
-
-                entity.point.outlineWidth =
-                    isSelected ? 3 : 1;
-
-                entity.label.show = isSelected;
-            }
-        });
-
-        // Remove unavailable objects instead of
-        // presenting outdated positions as current.
-
-        for (const [id, entity] of entities) {
-            if (!validIds.has(id)) {
-                if (viewer.trackedEntity === entity) {
-                    viewer.trackedEntity = undefined;
-                    setTracking(false);
+                    entity.label.show = isSelected;
                 }
 
-                viewer.entities.remove(entity);
-                entities.delete(id);
+                if (
+                    !visible &&
+                    viewer.trackedEntity === entity
+                ) {
+                    viewer.trackedEntity = undefined;
+                }
+            });
+
+            // REMOVE UNAVAILABLE OBJECTS
+
+            for (const [id, entity] of entities) {
+                if (!validIds.has(id)) {
+                    if (
+                        viewer.trackedEntity === entity
+                    ) {
+                        viewer.trackedEntity = undefined;
+                    }
+
+                    viewer.entities.remove(entity);
+
+                    entities.delete(id);
+                }
             }
+        } finally {
+            viewer.entities.resumeEvents();
         }
 
         viewer.scene.requestRender();
@@ -389,7 +511,7 @@ export default function EarthViewer({
         error,
     ]);
 
-    // Draw the selected predicted trajectory.
+    // DRAW SELECTED ORBITAL TRAJECTORY
 
     useEffect(() => {
         const viewer = viewerRef.current;
@@ -404,14 +526,18 @@ export default function EarthViewer({
         }
 
         if (orbitRef.current) {
-            viewer.entities.remove(orbitRef.current);
+            viewer.entities.remove(
+                orbitRef.current
+            );
+
             orbitRef.current = null;
         }
 
         const positions = getOrbitPositions(orbit);
 
         const selectedType = catalogue.find(
-            (object) => object.id === Number(selectedId)
+            (object) =>
+                Number(object.id) === Number(selectedId)
         )?.type;
 
         if (
@@ -420,13 +546,19 @@ export default function EarthViewer({
         ) {
             orbitRef.current = viewer.entities.add({
                 id: "selected-orbit",
+
                 name: "Predicted orbital trajectory",
 
                 polyline: {
                     positions,
+
                     width: 2.5,
-                    material: OBJECT_COLORS.SELECTED_ORBIT,
+
+                    material:
+                        OBJECT_COLORS.SELECTED_ORBIT,
+
                     arcType: ArcType.NONE,
+
                     clampToGround: false,
                 },
             });
@@ -442,6 +574,8 @@ export default function EarthViewer({
         error,
     ]);
 
+    // GLOBAL SATELLITE SELECTION
+
     function selectSatellite(id) {
         const viewer = viewerRef.current;
 
@@ -449,17 +583,19 @@ export default function EarthViewer({
             viewer.trackedEntity = undefined;
         }
 
-        setTracking(false);
-        setSelectedId(Number(id));
+        onSelectSatellite?.(Number(id));
     }
+
+    // RESET CAMERA
 
     function resetCamera() {
         const viewer = viewerRef.current;
 
-        if (!viewer || viewer.isDestroyed()) return;
+        if (!viewer || viewer.isDestroyed()) {
+            return;
+        }
 
         viewer.trackedEntity = undefined;
-        setTracking(false);
 
         viewer.camera.flyTo({
             destination: Cartesian3.fromDegrees(
@@ -467,31 +603,42 @@ export default function EarthViewer({
                 20,
                 22000000
             ),
+
             duration: 1.5,
         });
+
+        viewer.scene.requestRender();
     }
+
+    // TRACK SELECTED SATELLITE
 
     function trackSatellite() {
         const viewer = viewerRef.current;
 
-        if (!viewer || viewer.isDestroyed()) return;
+        if (!viewer || viewer.isDestroyed()) {
+            return;
+        }
 
         if (tracking) {
             viewer.trackedEntity = undefined;
-            setTracking(false);
+
+            viewer.scene.requestRender();
+
             return;
         }
 
         const entity = entitiesRef.current.get(
-            `sat-${selectedId}`
+            `sat-${Number(selectedId)}`
         );
 
         if (entity && entity.show) {
             viewer.trackedEntity = entity;
-            setTracking(true);
+
             viewer.scene.requestRender();
         }
     }
+
+    // OBJECT CATEGORY FILTERS
 
     function toggleFilter(type) {
         const viewer = viewerRef.current;
@@ -503,20 +650,27 @@ export default function EarthViewer({
             !viewer.isDestroyed()
         ) {
             viewer.trackedEntity = undefined;
-            setTracking(false);
         }
 
         setFilters((previous) => ({
             ...previous,
+
             [type]: !previous[type],
         }));
     }
+
+    // VISIBLE OBJECT COUNT
 
     const visibleCount = objects.filter(
         (object) =>
             filters[object.type] !== false &&
             toCartesian(object) !== null
     ).length;
+
+    const coveragePercent =
+        dataError && objects.length === 0
+            ? 0
+            : performance.coveragePercent;
 
     return (
         <div
@@ -543,6 +697,7 @@ export default function EarthViewer({
                     <p className="text-sm text-slate-400">
                         Initialising orbital surveillance...
                     </p>
+
                 </div>
             )}
 
@@ -563,6 +718,7 @@ export default function EarthViewer({
                     <p className="text-center text-sm text-slate-400">
                         {error}
                     </p>
+
                 </div>
             )}
 
@@ -582,6 +738,7 @@ export default function EarthViewer({
                             <span className="text-[10px] font-semibold tracking-widest text-cyan-400">
                                 ORBITAL SURVEILLANCE
                             </span>
+
                         </div>
 
                         <p className="mt-2 text-[10px] text-slate-400">
@@ -589,16 +746,23 @@ export default function EarthViewer({
                         </p>
 
                         <p className="mt-2 text-xl font-bold text-white">
+
                             {visibleCount}
+
                             <span className="ml-1 text-xs font-normal text-slate-500">
                                 / {catalogue.length} objects
                             </span>
+
                         </p>
 
-                        <p className={`mt-1 text-[10px] ${dataError
-                            ? "text-amber-400"
-                            : "text-emerald-400"
-                            }`}>
+                        <p
+                            className={`mt-1 text-[10px] ${dataLoading
+                                    ? "text-cyan-400"
+                                    : dataError
+                                        ? "text-amber-400"
+                                        : "text-emerald-400"
+                                }`}
+                        >
                             {dataLoading
                                 ? "LOADING CATALOGUE"
                                 : dataError
@@ -608,9 +772,12 @@ export default function EarthViewer({
 
                         {lastUpdated && (
                             <p className="mt-1 text-[9px] text-slate-500">
+
                                 Updated:{" "}
+
                                 {new Date(lastUpdated)
                                     .toLocaleTimeString()}
+
                             </p>
                         )}
 
@@ -619,6 +786,79 @@ export default function EarthViewer({
                                 {dataError}
                             </p>
                         )}
+
+                        {/* TRACKING PERFORMANCE */}
+
+                        <div className="mt-3 space-y-2 border-t border-slate-800 pt-3">
+
+                            <p className="text-[9px] font-semibold tracking-widest text-cyan-400">
+                                TRACKING PERFORMANCE
+                            </p>
+
+                            <div className="flex justify-between text-[10px]">
+
+                                <span className="text-slate-400">
+                                    API latency
+                                </span>
+
+                                <span className="font-mono text-emerald-400">
+
+                                    {performance.responseTimeMs !== null
+                                        ? `${performance.responseTimeMs} ms`
+                                        : "—"}
+
+                                </span>
+
+                            </div>
+
+                            <div className="flex justify-between text-[10px]">
+
+                                <span className="text-slate-400">
+                                    Coverage
+                                </span>
+
+                                <span className="font-mono text-cyan-400">
+                                    {coveragePercent}%
+                                </span>
+
+                            </div>
+
+                            <div className="flex justify-between text-[10px]">
+
+                                <span className="text-slate-400">
+                                    Polling delay
+                                </span>
+
+                                <span className="font-mono text-slate-200">
+                                    5 sec
+                                </span>
+
+                            </div>
+
+                            <div className="flex justify-between text-[10px]">
+
+                                <span className="text-slate-400">
+                                    Requests / cycle
+                                </span>
+
+                                <span className="font-mono text-emerald-400">
+                                    1
+                                </span>
+
+                            </div>
+
+                            <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
+
+                                <div
+                                    className="h-full rounded-full bg-cyan-400 transition-all"
+                                    style={{
+                                        width: `${coveragePercent}%`,
+                                    }}
+                                />
+
+                            </div>
+
+                        </div>
 
                         {/* OBJECT FILTERS */}
 
@@ -629,17 +869,26 @@ export default function EarthViewer({
                                     key={filter.type}
                                     className="flex cursor-pointer items-center gap-2 text-[11px] text-slate-300"
                                 >
+
                                     <input
                                         type="checkbox"
-                                        checked={filters[filter.type]}
-                                        onChange={() =>
-                                            toggleFilter(filter.type)
+
+                                        checked={
+                                            filters[filter.type]
                                         }
+
+                                        onChange={() =>
+                                            toggleFilter(
+                                                filter.type
+                                            )
+                                        }
+
                                         className="accent-cyan-400"
                                     />
 
                                     <span
                                         className="h-2 w-2 rounded-full"
+
                                         style={{
                                             backgroundColor:
                                                 filter.color,
@@ -647,9 +896,12 @@ export default function EarthViewer({
                                     />
 
                                     {filter.label}
+
                                 </label>
                             ))}
+
                         </div>
+
                     </div>
 
                     {/* CAMERA CONTROLS */}
@@ -658,28 +910,48 @@ export default function EarthViewer({
 
                         <button
                             onClick={trackSatellite}
+
                             disabled={
                                 !selectedSatellite ||
-                                filters[selectedSatellite.type] === false
+                                filters[
+                                selectedSatellite.type
+                                ] === false
                             }
-                            title="Track selected satellite"
+
+                            title={
+                                tracking
+                                    ? "Stop tracking"
+                                    : "Track selected satellite"
+                            }
+
                             aria-label="Track selected satellite"
+
+                            aria-pressed={tracking}
+
                             className={`rounded-lg border p-3 disabled:opacity-40 ${tracking
-                                ? "border-cyan-400 bg-cyan-950 text-cyan-300"
-                                : "border-slate-700 bg-slate-950/90 text-cyan-400"
+                                    ? "border-cyan-400 bg-cyan-950 text-cyan-300"
+                                    : "border-slate-700 bg-slate-950/90 text-cyan-400"
                                 }`}
                         >
+
                             <Crosshair size={18} />
+
                         </button>
 
                         <button
                             onClick={resetCamera}
+
                             title="Reset camera"
+
                             aria-label="Reset camera"
+
                             className="rounded-lg border border-slate-700 bg-slate-950/90 p-3 text-cyan-400 hover:border-cyan-500"
                         >
+
                             <RotateCcw size={18} />
+
                         </button>
+
                     </div>
 
                     {/* SELECTED OBJECT TELEMETRY */}
@@ -693,18 +965,26 @@ export default function EarthViewer({
                             <span className="text-[10px] font-semibold tracking-widest">
                                 SELECTED OBJECT
                             </span>
+
                         </div>
 
                         <select
                             value={selectedId}
+
                             onChange={(event) =>
-                                selectSatellite(event.target.value)
+                                selectSatellite(
+                                    event.target.value
+                                )
                             }
+
+                            aria-label="Select orbital object"
+
                             className="mb-3 w-full rounded border border-slate-700 bg-slate-900 p-2 text-xs text-white"
                         >
+
                             {catalogue.length === 0 && (
-                                <option value={25544}>
-                                    ISS (ZARYA)
+                                <option value={selectedId}>
+                                    NORAD {selectedId}
                                 </option>
                             )}
 
@@ -713,9 +993,12 @@ export default function EarthViewer({
                                     key={object.id}
                                     value={object.id}
                                 >
+
                                     {object.name} ({object.id})
+
                                 </option>
                             ))}
+
                         </select>
 
                         {selectedSatellite ? (
@@ -760,6 +1043,7 @@ export default function EarthViewer({
                                             key={label}
                                             className="flex justify-between gap-2"
                                         >
+
                                             <span className="text-slate-400">
                                                 {label}
                                             </span>
@@ -767,23 +1051,34 @@ export default function EarthViewer({
                                             <span className="font-mono text-slate-100">
                                                 {value}
                                             </span>
+
                                         </div>
                                     ))}
+
                                 </div>
 
                                 <div className="mt-3 border-t border-slate-800 pt-2">
 
                                     <p className="text-[10px] text-yellow-400">
+
                                         {orbitError
                                             ? "Trajectory unavailable"
                                             : orbit
                                                 ? `${orbit.trajectory.length} predicted samples`
                                                 : "Loading trajectory..."}
+
                                     </p>
 
                                     <p className="mt-1 text-[9px] text-slate-500">
                                         CelesTrak / SGP4 prediction
                                     </p>
+
+                                    {tracking && (
+                                        <p className="mt-2 text-[10px] text-emerald-400">
+                                            CAMERA TRACKING ACTIVE
+                                        </p>
+                                    )}
+
                                 </div>
                             </>
                         ) : (
@@ -791,6 +1086,7 @@ export default function EarthViewer({
                                 Waiting for orbital data...
                             </p>
                         )}
+
                     </div>
 
                     {/* NAVIGATION HELP */}
@@ -798,6 +1094,7 @@ export default function EarthViewer({
                     <div className="pointer-events-none absolute bottom-10 left-3 rounded-lg border border-slate-800 bg-slate-950/85 px-3 py-2 text-[10px] text-slate-400">
 
                         Drag to rotate | Scroll to zoom
+
                     </div>
                 </>
             )}

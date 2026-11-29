@@ -2,97 +2,103 @@
 import { useEffect, useState } from "react";
 import api from "../services/api";
 
-const POSITION_REFRESH_MS = 10000;
+const POSITION_REFRESH_MS = 5000;
 const ORBIT_REFRESH_MS = 60000;
-const BATCH_SIZE = 6;
 
 export default function useOrbitalTracking(
     selectedId = 25544
 ) {
     const [catalogue, setCatalogue] = useState([]);
     const [objects, setObjects] = useState([]);
-    const [orbit, setOrbit] = useState(null);
+
+    const [orbitResult, setOrbitResult] = useState(null);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [orbitError, setOrbitError] = useState(null);
     const [lastUpdated, setLastUpdated] = useState(null);
+
+    const [performance, setPerformance] = useState({
+        responseTimeMs: null,
+        total: 0,
+        successful: 0,
+        failed: 0,
+        coveragePercent: 0,
+    });
+
+    // Load catalogue and refresh bulk positions.
 
     useEffect(() => {
         let active = true;
         let timer;
-        let catalogueObjects = [];
+        let catalogueLoaded = false;
 
         async function refresh() {
             try {
-                if (catalogueObjects.length === 0) {
+                if (!catalogueLoaded) {
                     const response = await api.satellites();
 
-                    catalogueObjects = response.objects;
-
-                    if (!Array.isArray(catalogueObjects)) {
-                        catalogueObjects = [];
-                        throw new Error("Invalid catalogue response");
+                    if (!Array.isArray(response.objects)) {
+                        throw new Error(
+                            "Invalid catalogue response"
+                        );
                     }
 
                     if (!active) return;
 
-                    setCatalogue(catalogueObjects);
+                    setCatalogue(response.objects);
+                    catalogueLoaded = true;
                 }
 
-                const results = [];
+                const started = window.performance.now();
 
-                for (
-                    let i = 0;
-                    i < catalogueObjects.length;
-                    i += BATCH_SIZE
-                ) {
-                    if (!active) return;
+                const response = await api.positions();
 
-                    const batch = catalogueObjects.slice(
-                        i,
-                        i + BATCH_SIZE
-                    );
-
-                    const responses = await Promise.allSettled(
-                        batch.map(async (object) => {
-                            const state = await api.satellite(
-                                object.id
-                            );
-
-                            return {
-                                ...object,
-                                ...state,
-                            };
-                        })
-                    );
-
-                    responses.forEach((response) => {
-                        if (response.status === "fulfilled") {
-                            results.push(response.value);
-                        }
-                    });
-                }
+                const responseTimeMs =
+                    window.performance.now() - started;
 
                 if (!active) return;
 
-                if (results.length === 0) {
+                if (!Array.isArray(response.objects)) {
+                    throw new Error(
+                        "Invalid bulk-position response"
+                    );
+                }
+
+                if (response.objects.length === 0) {
                     throw new Error(
                         "No satellite positions available"
                     );
                 }
 
-                setObjects(results);
-                setLastUpdated(new Date().toISOString());
+                setObjects(response.objects);
+
+                setLastUpdated(response.timestamp);
+
+                setPerformance({
+                    responseTimeMs:
+                        Math.round(responseTimeMs),
+
+                    total: response.total,
+                    successful: response.successful,
+                    failed: response.failed,
+
+                    coveragePercent:
+                        response.coverage_percent,
+                });
 
                 setError(
-                    results.length < catalogueObjects.length
-                        ? `${results.length}/${catalogueObjects.length} positions available`
+                    response.failed > 0
+                        ? `${response.successful}/${response.total} positions available`
                         : null
                 );
+
             } catch (err) {
                 if (active) {
                     setError(err.message);
+
+                    // Do not present old positions
+                    // as current after a failed refresh.
+                    setObjects([]);
                 }
             } finally {
                 if (active) {
@@ -114,30 +120,37 @@ export default function useOrbitalTracking(
         };
     }, []);
 
+    // Refresh only the selected orbital trajectory.
+
     useEffect(() => {
         let active = true;
         let timer;
-
-        setOrbit(null);
-        setOrbitError(null);
 
         async function refreshOrbit() {
             try {
                 const response = await api.orbit(
                     selectedId,
                     {
-                        duration_minutes: 100,
-                        step_seconds: 60,
+                        minutes: 100,
+                        step: 60,
                     }
                 );
 
-                if (active) {
-                    setOrbit(response);
-                    setOrbitError(null);
-                }
+                if (!active) return;
+
+                setOrbitResult({
+                    id: Number(selectedId),
+                    data: response,
+                    error: null,
+                });
+
             } catch (err) {
                 if (active) {
-                    setOrbitError(err.message);
+                    setOrbitResult({
+                        id: Number(selectedId),
+                        data: null,
+                        error: err.message,
+                    });
                 }
             } finally {
                 if (active) {
@@ -159,21 +172,33 @@ export default function useOrbitalTracking(
         };
     }, [selectedId]);
 
-    const selectedSatellite = objects.find(
-        (object) => object.id === Number(selectedId)
-    ) || null;
+    // Derive selected-object data without
+    // synchronously resetting state inside effects.
+
+    const selectedSatellite =
+        objects.find(
+            (object) =>
+                Number(object.id) === Number(selectedId)
+        ) || null;
+
+    const currentOrbitResult =
+        orbitResult?.id === Number(selectedId)
+            ? orbitResult
+            : null;
 
     return {
         catalogue,
         objects,
-        orbit:
-            Number(orbit?.id) === Number(selectedId)
-                ? orbit
-                : null,
+
+        orbit: currentOrbitResult?.data ?? null,
+
+        orbitError:
+            currentOrbitResult?.error ?? null,
+
         selectedSatellite,
         loading,
         error,
-        orbitError,
         lastUpdated,
+        performance,
     };
 }

@@ -16,6 +16,7 @@ export default function Tracking() {
     const {
         mission,
         noradId,
+        setNoradId,
         satellites,
     } = useMissionContext();
 
@@ -114,7 +115,7 @@ export default function Tracking() {
                             </h2>
 
                             <p className="mt-1 text-xs text-slate-500">
-                                Interactive Earth reference view
+                                Real-time propagated orbital surveillance
                             </p>
 
                         </div>
@@ -127,7 +128,11 @@ export default function Tracking() {
 
                 </div>
 
-                <EarthViewer height="600px" />
+                <EarthViewer
+                    height="600px"
+                    selectedId={Number(noradId)}
+                    onSelectSatellite={setNoradId}
+                />
 
             </section>
 
@@ -136,7 +141,7 @@ export default function Tracking() {
             <section className="rounded-xl border border-slate-800 bg-[#111b2d] p-5">
 
                 <h2 className="mb-4 font-semibold">
-                    Planned Object Legend
+                    Orbital Object Legend
                 </h2>
 
                 <div className="flex flex-wrap gap-6 text-xs text-slate-400">
@@ -163,14 +168,16 @@ export default function Tracking() {
 
                     <div className="flex items-center gap-2">
                         <span className="h-0.5 w-6 bg-yellow-400" />
-                        Selected Orbit
+                        Predicted Orbital Trajectory
                     </div>
 
                 </div>
 
                 <p className="mt-5 text-xs text-slate-500">
-                    Satellite markers and orbital trajectories
-                    will be enabled after coordinate integration.
+                    Orbital positions are propagated from CelesTrak
+                    catalogue data using Skyfield and SGP4.
+                    Positions are refreshed automatically.
+                    Sensor operations are simulated.
                 </p>
 
             </section>

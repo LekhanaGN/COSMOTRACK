@@ -42,6 +42,8 @@ export const api = {
 
     satellites: () => client.get("/satellites"),
 
+    positions: () => client.get("/satellites/positions"),
+
     satellite: (noradId) =>
         client.get(`/satellites/${noradId}`),
 
