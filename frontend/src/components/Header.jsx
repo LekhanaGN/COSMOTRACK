@@ -66,25 +66,32 @@ export default function Header({ onMenuClick }) {
     }
 
     const selectStyle =
-        "max-w-48 rounded-lg border border-slate-700 bg-[#111b2d] px-3 py-2 text-xs text-slate-300 outline-none focus:border-cyan-500";
+        "max-w-52 rounded border border-[#303030] bg-[#161616] px-2.5 py-1.5 text-xs font-medium text-[#E8E8E8] outline-none transition hover:border-[#454545] focus:border-[#C48A42]";
 
     return (
-        <header className="sticky top-0 z-30 border-b border-slate-800 bg-[#0b1322]/95 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-[#303030] bg-[#101010]">
 
-            <div className="flex flex-wrap items-center gap-3 px-4 py-4 md:px-6">
+            <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 md:px-5">
 
                 <button
                     onClick={onMenuClick}
                     aria-label="Open navigation"
-                    className="text-slate-400 lg:hidden"
+                    className="rounded border border-[#303030] bg-[#161616] p-1.5 text-[#A3A3A3] transition hover:bg-[#252525] hover:text-[#E8E8E8] lg:hidden"
                 >
-                    <Menu size={24} />
+                    <Menu size={18} />
                 </button>
 
-                <div className="flex items-center gap-2">
+                <div
+                    className={`flex items-center gap-2 rounded border px-2.5 py-1 ${status === "OPERATIONAL"
+                        ? "border-emerald-500/30 bg-emerald-500/10"
+                        : status === "DISCONNECTED"
+                            ? "border-red-500/30 bg-red-500/10"
+                            : "border-amber-500/30 bg-amber-500/10"
+                        }`}
+                >
 
                     <span
-                        className={`h-2 w-2 rounded-full ${status === "OPERATIONAL"
+                        className={`h-1.5 w-1.5 rounded-full ${status === "OPERATIONAL"
                             ? "bg-emerald-400"
                             : status === "DISCONNECTED"
                                 ? "bg-red-400"
@@ -93,7 +100,7 @@ export default function Header({ onMenuClick }) {
                     />
 
                     <span
-                        className={`text-xs font-semibold ${status === "OPERATIONAL"
+                        className={`font-mono text-[11px] font-medium tracking-wider ${status === "OPERATIONAL"
                             ? "text-emerald-400"
                             : status === "DISCONNECTED"
                                 ? "text-red-400"
@@ -105,28 +112,37 @@ export default function Header({ onMenuClick }) {
 
                 </div>
 
-                <div className="ml-auto flex items-center gap-2 font-mono text-xs text-slate-400">
-                    <Clock size={15} />
-                    {utcTime} UTC
-                </div>
+                <div className="ml-auto flex items-center gap-2">
+                    <div className="flex items-center gap-2 rounded border border-[#303030] bg-[#161616] px-2.5 py-1 font-mono text-xs tabular-nums text-[#E8E8E8]">
+                        <Clock size={13} className="text-[#C48A42]" />
+                        <span>{utcTime} UTC</span>
+                    </div>
 
-                <button
-                    onClick={refresh}
-                    disabled={loading}
-                    aria-label="Refresh mission data"
-                    className="rounded-lg border border-slate-700 p-2 text-cyan-400 hover:bg-slate-800 disabled:opacity-50"
-                >
-                    <RefreshCw
-                        size={17}
-                        className={loading ? "animate-spin" : ""}
-                    />
-                </button>
+                    <button
+                        onClick={refresh}
+                        disabled={loading}
+                        aria-label="Refresh mission data"
+                        title="Refresh mission data"
+                        className="flex items-center gap-1.5 rounded border border-[#303030] bg-[#1C1C1C] px-2.5 py-1 text-xs font-medium text-[#C48A42] transition hover:border-[#9B6B35] hover:bg-[#252525] disabled:opacity-50"
+                    >
+                        <RefreshCw
+                            size={14}
+                            className={loading ? "animate-spin" : ""}
+                        />
+                        <span className="hidden sm:inline">Sync</span>
+                    </button>
+                </div>
 
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 border-t border-slate-800/60 px-4 py-3 md:px-6">
+            <div className="flex flex-wrap items-center gap-2.5 border-t border-[#303030] bg-[#0c0c0c] px-4 py-2 md:px-5">
 
-                <Satellite size={17} className="text-cyan-400" />
+                <div className="flex items-center gap-2 text-[#A3A3A3]">
+                    <Satellite size={14} className="text-[#C48A42]" />
+                    <span className="hidden text-[10px] font-medium uppercase tracking-[0.15em] text-[#737373] sm:inline">
+                        Mission Context
+                    </span>
+                </div>
 
                 <select
                     aria-label="Selected satellite"
@@ -173,7 +189,7 @@ export default function Header({ onMenuClick }) {
                     <option value="catalogue">Catalogue Mode</option>
                 </select>
 
-                <span className="ml-auto text-[10px] tracking-wider text-amber-400">
+                <span className="ml-auto rounded border border-[#9B6B35]/50 bg-[#302419] px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-wider text-[#C48A42]">
                     SIMULATED SENSOR OPERATIONS
                 </span>
 

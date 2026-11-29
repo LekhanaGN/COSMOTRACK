@@ -90,12 +90,12 @@ function TelemetryRow({ label, value, color }) {
     return (
         <div className="flex items-center justify-between gap-3 text-[11px]">
 
-            <span className="text-slate-400">
+            <span className="text-[#A3A3A3]">
                 {label}
             </span>
 
             <span
-                className="font-mono text-slate-100"
+                className="font-mono font-medium tabular-nums text-[#E8E8E8]"
                 style={{ color }}
             >
                 {value}
@@ -910,14 +910,14 @@ export default function EarthViewer({
             {/* LOADING SCREEN */}
 
             {loading && (
-                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[#020617]">
+                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#080808]">
 
                     <LoaderCircle
-                        size={40}
-                        className="animate-spin text-cyan-400"
+                        size={30}
+                        className="animate-spin text-[#C48A42]"
                     />
 
-                    <p className="text-sm text-slate-400">
+                    <p className="text-xs font-medium tracking-wider text-[#A3A3A3]">
                         Initialising orbital surveillance...
                     </p>
 
@@ -927,18 +927,17 @@ export default function EarthViewer({
             {/* INITIALISATION ERROR */}
 
             {error && (
-                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[#020617] p-6">
+                <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#080808] p-6">
 
-                    <AlertTriangle
-                        size={40}
-                        className="text-red-400"
-                    />
+                    <div className="flex h-10 w-10 items-center justify-center rounded border border-red-500/35 bg-red-500/10 text-red-400">
+                        <AlertTriangle size={20} />
+                    </div>
 
-                    <p className="font-semibold text-red-400">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-red-400">
                         Earth visualisation unavailable
                     </p>
 
-                    <p className="text-center text-sm text-slate-400">
+                    <p className="max-w-md text-center text-xs text-[#A3A3A3]">
                         {error}
                     </p>
 
@@ -949,42 +948,42 @@ export default function EarthViewer({
                 <>
                     {/* STATUS OVERLAY */}
 
-                    <div className="absolute left-3 top-3 z-10 max-h-[calc(100%-70px)] w-[220px] overflow-y-auto rounded-lg border border-slate-700 bg-slate-950/90 p-3">
+                    <div className="absolute left-3 top-3 z-10 max-h-[calc(100%-70px)] w-[228px] overflow-y-auto rounded border border-[#303030] bg-[#101010]/95 p-3">
 
                         <div className="flex items-center gap-2">
 
                             <Globe2
-                                size={16}
-                                className="text-cyan-400"
+                                size={14}
+                                className="shrink-0 text-[#C48A42]"
                             />
 
-                            <span className="text-[10px] font-semibold tracking-widest text-cyan-400">
+                            <span className="text-[10px] font-semibold tracking-[0.15em] text-[#C48A42]">
                                 ORBITAL SURVEILLANCE
                             </span>
 
                         </div>
 
-                        <p className="mt-2 text-[10px] text-slate-400">
+                        <p className="mt-1 font-mono text-[10px] text-[#737373]">
                             WGS84 | ITRS | SGP4
                         </p>
 
-                        <p className="mt-2 text-2xl font-bold text-white">
+                        <p className="mt-2 font-mono text-xl font-bold tabular-nums text-[#E8E8E8]">
 
                             {visibleCount}
 
-                            <span className="ml-1 text-xs font-normal text-slate-500">
+                            <span className="ml-1.5 text-xs font-normal text-[#737373]">
                                 / {catalogue.length} objects
                             </span>
 
                         </p>
 
                         <div
-                            className="mt-1 flex items-center gap-2 text-[10px]"
+                            className="mt-1.5 inline-flex items-center gap-1.5 rounded-sm border border-[#303030] bg-[#161616] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider"
                             style={{ color: statusColor }}
                         >
 
                             <span
-                                className="h-2 w-2 rounded-full"
+                                className="h-1.5 w-1.5 rounded-full"
                                 style={{
                                     backgroundColor:
                                         statusColor,
@@ -996,7 +995,7 @@ export default function EarthViewer({
                         </div>
 
                         {lastUpdated && (
-                            <p className="mt-2 text-[9px] text-slate-500">
+                            <p className="mt-1.5 font-mono text-[10px] tabular-nums text-[#737373]">
 
                                 Sample:{" "}
 
@@ -1007,20 +1006,20 @@ export default function EarthViewer({
                         )}
 
                         {dataError && (
-                            <p className="mt-2 break-words text-[10px] text-amber-400">
+                            <p className="mt-2 break-words rounded-sm border border-amber-500/30 bg-amber-500/10 p-1.5 text-[10px] text-amber-300">
                                 {dataError}
                             </p>
                         )}
 
                         {/* POSITION FRESHNESS */}
 
-                        <div className="mt-3 space-y-2 border-t border-slate-800 pt-3">
+                        <div className="mt-2.5 space-y-1 border-t border-[#303030] pt-2.5">
 
-                            <div className="flex items-center gap-2 text-cyan-400">
+                            <div className="flex items-center gap-1.5 text-[#C48A42]">
 
-                                <Activity size={12} />
+                                <Activity size={11} />
 
-                                <p className="text-[9px] font-semibold tracking-widest">
+                                <p className="text-[9px] font-semibold tracking-[0.15em]">
                                     POSITION FRESHNESS
                                 </p>
 
@@ -1065,9 +1064,9 @@ export default function EarthViewer({
 
                         {/* TRACKING PERFORMANCE */}
 
-                        <div className="mt-3 space-y-2 border-t border-slate-800 pt-3">
+                        <div className="mt-2.5 space-y-1 border-t border-[#303030] pt-2.5">
 
-                            <p className="text-[9px] font-semibold tracking-widest text-cyan-400">
+                            <p className="text-[9px] font-semibold tracking-[0.15em] text-[#C48A42]">
                                 TRACKING PERFORMANCE
                             </p>
 
@@ -1098,10 +1097,10 @@ export default function EarthViewer({
                                 color="#10b981"
                             />
 
-                            <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
+                            <div className="mt-1 h-1.5 overflow-hidden rounded-sm bg-[#1C1C1C]">
 
                                 <div
-                                    className="h-full rounded-full bg-cyan-400 transition-all"
+                                    className="h-full rounded-sm bg-cyan-400 transition-all"
                                     style={{
                                         width: `${coveragePercent}%`,
                                     }}
@@ -1113,16 +1112,16 @@ export default function EarthViewer({
 
                         {/* OBJECT FILTERS */}
 
-                        <div className="mt-3 space-y-2 border-t border-slate-800 pt-3">
+                        <div className="mt-2.5 space-y-1 border-t border-[#303030] pt-2.5">
 
-                            <p className="text-[9px] font-semibold tracking-widest text-slate-500">
+                            <p className="text-[9px] font-semibold tracking-[0.15em] text-[#A3A3A3]">
                                 OBJECT FILTERS
                             </p>
 
                             {FILTERS.map((filter) => (
                                 <label
                                     key={filter.type}
-                                    className="flex cursor-pointer items-center gap-2 text-[11px] text-slate-300"
+                                    className="flex cursor-pointer items-center gap-2 rounded-sm px-1 py-0.5 text-[11px] text-[#E8E8E8] transition hover:bg-[#1C1C1C]"
                                 >
 
                                     <input
@@ -1138,7 +1137,7 @@ export default function EarthViewer({
                                             )
                                         }
 
-                                        className="accent-cyan-400"
+                                        className="accent-[#C48A42]"
                                     />
 
                                     <span
@@ -1155,7 +1154,7 @@ export default function EarthViewer({
                                 </label>
                             ))}
 
-                            <label className="flex cursor-pointer items-center gap-2 text-[11px] text-slate-300">
+                            <label className="flex cursor-pointer items-center gap-2 rounded-sm px-1 py-0.5 text-[11px] text-[#E8E8E8] transition hover:bg-[#1C1C1C]">
 
                                 <input
                                     type="checkbox"
@@ -1183,7 +1182,7 @@ export default function EarthViewer({
 
                     {/* CAMERA CONTROLS */}
 
-                    <div className="absolute right-3 top-3 z-10 flex gap-2">
+                    <div className="absolute right-3 top-3 z-10 flex gap-1.5">
 
                         <button
                             onClick={trackSatellite}
@@ -1205,13 +1204,13 @@ export default function EarthViewer({
 
                             aria-pressed={tracking}
 
-                            className={`rounded-lg border p-3 disabled:opacity-40 ${tracking
-                                    ? "border-cyan-400 bg-cyan-950 text-cyan-300"
-                                    : "border-slate-700 bg-slate-950/90 text-cyan-400"
+                            className={`rounded border p-2 transition disabled:opacity-40 ${tracking
+                                    ? "border-[#C48A42] bg-[#302419] text-[#E8E8E8]"
+                                    : "border-[#303030] bg-[#101010]/95 text-[#C48A42] hover:border-[#9B6B35] hover:bg-[#1C1C1C]"
                                 }`}
                         >
 
-                            <Crosshair size={18} />
+                            <Crosshair size={16} />
 
                         </button>
 
@@ -1222,10 +1221,10 @@ export default function EarthViewer({
 
                             aria-label="Reset camera"
 
-                            className="rounded-lg border border-slate-700 bg-slate-950/90 p-3 text-cyan-400 hover:border-cyan-500"
+                            className="rounded border border-[#303030] bg-[#101010]/95 p-2 text-[#C48A42] transition hover:border-[#9B6B35] hover:bg-[#1C1C1C]"
                         >
 
-                            <RotateCcw size={18} />
+                            <RotateCcw size={16} />
 
                         </button>
 
@@ -1244,32 +1243,32 @@ export default function EarthViewer({
                                     : "Enter fullscreen"
                             }
 
-                            className="rounded-lg border border-slate-700 bg-slate-950/90 p-3 text-cyan-400 hover:border-cyan-500"
+                            className="rounded border border-[#303030] bg-[#101010]/95 p-2 text-[#C48A42] transition hover:border-[#9B6B35] hover:bg-[#1C1C1C]"
                         >
 
                             {fullscreen
-                                ? <Minimize size={18} />
-                                : <Maximize size={18} />}
+                                ? <Minimize size={16} />
+                                : <Maximize size={16} />}
 
                         </button>
 
                     </div>
 
                     {fullscreenError && (
-                        <div className="absolute right-3 top-16 z-10 max-w-[240px] rounded border border-amber-700 bg-slate-950 p-2 text-xs text-amber-400">
+                        <div className="absolute right-3 top-14 z-10 max-w-[240px] rounded border border-amber-500/40 bg-[#101010] p-2 text-xs text-amber-300">
                             {fullscreenError}
                         </div>
                     )}
 
                     {/* SELECTED OBJECT TELEMETRY */}
 
-                    <div className="absolute bottom-10 right-3 z-10 w-[230px] rounded-lg border border-slate-700 bg-slate-950/90 p-3">
+                    <div className="absolute bottom-10 right-3 z-10 w-[236px] rounded border border-[#303030] bg-[#101010]/95 p-3">
 
-                        <div className="mb-3 flex items-center gap-2 text-cyan-400">
+                        <div className="mb-2 flex items-center gap-2 text-[#C48A42]">
 
-                            <Satellite size={15} />
+                            <Satellite size={13} />
 
-                            <span className="text-[10px] font-semibold tracking-widest">
+                            <span className="text-[10px] font-semibold tracking-[0.15em]">
                                 SELECTED OBJECT
                             </span>
 
@@ -1286,7 +1285,7 @@ export default function EarthViewer({
 
                             aria-label="Select orbital object"
 
-                            className="mb-3 w-full rounded border border-slate-700 bg-slate-900 p-2 text-xs text-white"
+                            className="mb-2.5 w-full rounded border border-[#303030] bg-[#161616] px-2 py-1.5 text-xs font-medium text-[#E8E8E8] outline-none focus:border-[#C48A42]"
                         >
 
                             {!catalogue.some(
@@ -1314,7 +1313,7 @@ export default function EarthViewer({
 
                         {telemetryAvailable ? (
                             <>
-                                <div className="space-y-2">
+                                <div className="space-y-1">
 
                                     <TelemetryRow
                                         label="NORAD ID"
@@ -1356,14 +1355,14 @@ export default function EarthViewer({
 
                                 </div>
 
-                                <p className="mt-2 text-[9px] text-slate-500">
+                                <p className="mt-2 text-[10px] leading-snug text-[#737373]">
                                     Latest propagated sample;
                                     globe uses buffered playback.
                                 </p>
 
-                                <div className="mt-3 border-t border-slate-800 pt-2">
+                                <div className="mt-2 border-t border-[#303030] pt-2">
 
-                                    <p className="text-[10px] text-yellow-400">
+                                    <p className="font-mono text-[10px] text-amber-300">
 
                                         {orbitError
                                             ? "Trajectory unavailable"
@@ -1373,12 +1372,12 @@ export default function EarthViewer({
 
                                     </p>
 
-                                    <p className="mt-1 text-[9px] text-slate-500">
+                                    <p className="mt-0.5 text-[10px] text-[#737373]">
                                         CelesTrak / SGP4 prediction
                                     </p>
 
                                     {tracking && (
-                                        <p className="mt-2 text-[10px] text-emerald-400">
+                                        <p className="mt-2 inline-block rounded-sm border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
                                             CAMERA TRACKING ACTIVE
                                         </p>
                                     )}
@@ -1386,7 +1385,7 @@ export default function EarthViewer({
                                 </div>
                             </>
                         ) : (
-                            <p className="text-xs text-amber-400">
+                            <p className="rounded-sm border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-300">
 
                                 {isStale
                                     ? "Orbital positions are stale."
@@ -1399,7 +1398,7 @@ export default function EarthViewer({
 
                     {/* NAVIGATION HELP */}
 
-                    <div className="pointer-events-none absolute bottom-10 left-3 rounded-lg border border-slate-800 bg-slate-950/85 px-3 py-2 text-[10px] text-slate-400">
+                    <div className="pointer-events-none absolute bottom-10 left-3 rounded border border-[#303030] bg-[#101010]/95 px-2.5 py-1 font-mono text-[10px] text-[#A3A3A3]">
 
                         Drag to rotate | Scroll to zoom
 

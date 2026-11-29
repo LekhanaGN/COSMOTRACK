@@ -109,26 +109,25 @@ export default function FusionValidation({
         currentReport?.status === "PASSED";
 
     return (
-        <section className="space-y-5 rounded-xl border border-slate-800 bg-[#111827] p-5">
+        <section className="space-y-4 rounded border border-[#303030] bg-[#161616] p-4">
 
-            <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#303030] pb-3">
 
                 <div>
 
                     <div className="flex items-center gap-2">
 
-                        <FlaskConical
-                            size={22}
-                            className="text-cyan-400"
-                        />
+                        <div className="flex h-7 w-7 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                            <FlaskConical size={15} />
+                        </div>
 
-                        <h2 className="text-lg font-semibold text-white">
+                        <h2 className="text-sm font-semibold tracking-tight text-[#E8E8E8]">
                             Controlled Fusion Validation
                         </h2>
 
                     </div>
 
-                    <p className="mt-2 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#A3A3A3]">
                         Six controlled experiments using a shared
                         observation window and random seed.
                     </p>
@@ -137,9 +136,9 @@ export default function FusionValidation({
 
                 {currentReport && (
                     <span
-                        className={`rounded-lg px-3 py-2 text-xs font-semibold ${passed
-                            ? "bg-emerald-500/10 text-emerald-400"
-                            : "bg-red-500/10 text-red-400"
+                        className={`rounded-sm border px-2.5 py-1 font-mono text-xs font-semibold tracking-wider ${passed
+                            ? "border-emerald-500/35 bg-emerald-500/10 text-emerald-400"
+                            : "border-red-500/35 bg-red-500/10 text-red-400"
                             }`}
                     >
                         {currentReport.status}
@@ -148,19 +147,19 @@ export default function FusionValidation({
 
             </div>
 
-            <div className="flex flex-wrap gap-4 rounded-lg border border-slate-800 bg-[#080e1a] p-3 text-xs text-slate-400">
+            <div className="flex flex-wrap gap-x-6 gap-y-1.5 rounded border border-[#303030] bg-[#101010] px-3.5 py-2 font-mono text-xs tabular-nums text-[#A3A3A3]">
 
-                <span>NORAD: {noradId}</span>
+                <span>NORAD: <strong className="font-semibold text-[#E8E8E8]">{noradId}</strong></span>
 
-                <span>Duration: {config.duration}s</span>
+                <span>Duration: <strong className="font-semibold text-[#E8E8E8]">{config.duration}s</strong></span>
 
-                <span>Interval: {config.step}s</span>
+                <span>Interval: <strong className="font-semibold text-[#E8E8E8]">{config.step}s</strong></span>
 
-                <span>Seed: {config.seed}</span>
+                <span>Seed: <strong className="font-semibold text-[#E8E8E8]">{config.seed}</strong></span>
 
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-slate-300">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#E8E8E8]">
 
                 <input
                     type="checkbox"
@@ -169,28 +168,28 @@ export default function FusionValidation({
                     onChange={(event) =>
                         setLockWindow(event.target.checked)
                     }
-                    className="accent-cyan-500"
+                    className="accent-[#C48A42]"
                 />
 
                 Reuse previous validation observation window
 
             </label>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
 
                 <button
                     type="button"
                     onClick={runValidation}
                     disabled={loading}
-                    className="flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-3 text-sm font-semibold text-white hover:bg-cyan-500 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded border border-[#C48A42] bg-[#9B6B35] px-3.5 py-2 text-xs font-semibold tracking-wide text-[#E8E8E8] transition hover:bg-[#C48A42] hover:text-[#080808] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     {loading ? (
                         <LoaderCircle
-                            size={17}
+                            size={14}
                             className="animate-spin"
                         />
                     ) : (
-                        <Play size={17} />
+                        <Play size={14} />
                     )}
 
                     {loading
@@ -203,10 +202,10 @@ export default function FusionValidation({
                     type="button"
                     onClick={exportReport}
                     disabled={!currentReport || loading}
-                    className="flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#1C1C1C] px-3.5 py-2 text-xs font-medium text-[#E8E8E8] transition hover:border-[#9B6B35] hover:bg-[#252525] disabled:cursor-not-allowed disabled:opacity-40"
                 >
 
-                    <Download size={17} />
+                    <Download size={14} />
 
                     Export JSON report
 
@@ -217,7 +216,7 @@ export default function FusionValidation({
             {loading && (
                 <p
                     role="status"
-                    className="text-xs text-cyan-400"
+                    className="rounded border border-[#9B6B35]/50 bg-[#302419] px-3 py-2 text-xs text-[#E8E8E8]"
                 >
                     Running six sequential EKF experiments.
                     This may take several minutes.
@@ -227,10 +226,10 @@ export default function FusionValidation({
             {error && (
                 <div
                     role="alert"
-                    className="flex items-center gap-2 rounded-lg bg-red-500/10 p-3 text-sm text-red-400"
+                    className="flex items-center gap-2 rounded border border-red-500/35 bg-red-500/10 p-3 text-xs text-red-300"
                 >
 
-                    <AlertTriangle size={18} />
+                    <AlertTriangle size={15} className="shrink-0 text-red-400" />
 
                     {error}
 
@@ -246,7 +245,7 @@ export default function FusionValidation({
                             [
                                 "Experiments",
                                 currentReport.total_experiments,
-                                "text-cyan-400"
+                                "text-[#C48A42]"
                             ],
                             [
                                 "Passed",
@@ -261,20 +260,20 @@ export default function FusionValidation({
                             [
                                 "Random seed",
                                 currentReport.seed,
-                                "text-purple-400"
+                                "text-[#A3A3A3]"
                             ],
                         ].map(([label, value, color]) => (
 
                             <div
                                 key={label}
-                                className="rounded-lg border border-slate-800 bg-[#080e1a] p-4"
+                                className="rounded border border-[#303030] bg-[#101010] p-3.5"
                             >
 
-                                <p className="text-xs text-slate-400">
+                                <p className="text-[10px] font-medium uppercase tracking-wider text-[#A3A3A3]">
                                     {label}
                                 </p>
 
-                                <p className={`mt-2 font-mono text-2xl ${color}`}>
+                                <p className={`mt-1.5 font-mono text-xl font-semibold tabular-nums ${color}`}>
                                     {value}
                                 </p>
 
@@ -283,44 +282,48 @@ export default function FusionValidation({
 
                     </div>
 
-                    <div className="space-y-2 rounded-lg bg-[#080e1a] p-3 text-xs text-slate-400">
+                    <div className="grid grid-cols-1 gap-2 rounded border border-[#303030] bg-[#101010] p-3 font-mono text-[11px] text-[#A3A3A3] sm:grid-cols-2 lg:grid-cols-3">
 
                         <p>
                             Observation start:{" "}
-                            {formatTimestamp(
-                                currentReport.start_time
-                            )}
+                            <span className="text-[#E8E8E8]">
+                                {formatTimestamp(
+                                    currentReport.start_time
+                                )}
+                            </span>
                         </p>
 
                         <p>
                             Catalogue epoch:{" "}
-                            {currentReport.catalog_epoch}
+                            <span className="text-[#E8E8E8]">{currentReport.catalog_epoch}</span>
                         </p>
 
                         <p>
                             Experiment duration:{" "}
-                            {currentReport.duration_seconds}s
+                            <span className="text-[#E8E8E8]">{currentReport.duration_seconds}s</span>
                         </p>
 
                         <p>
                             Sampling interval:{" "}
-                            {currentReport.step_seconds}s
+                            <span className="text-[#E8E8E8]">{currentReport.step_seconds}s</span>
                         </p>
 
                         <p>
                             Catalogue epoch unchanged:{" "}
-                            {currentReport.catalog_epoch_unchanged
-                                ? "Yes"
-                                : "No"}
+                            <span className="text-[#E8E8E8]">
+                                {currentReport.catalog_epoch_unchanged
+                                    ? "Yes"
+                                    : "No"}
+                            </span>
                         </p>
 
                     </div>
 
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto rounded border border-[#303030] bg-[#101010]">
 
                         <table className="w-full whitespace-nowrap text-left text-xs">
 
-                            <thead className="border-b border-slate-700 text-slate-400">
+                            <thead className="border-b border-[#303030] bg-[#1C1C1C] text-[10px] font-semibold uppercase tracking-wider text-[#A3A3A3]">
 
                                 <tr>
 
@@ -336,7 +339,7 @@ export default function FusionValidation({
                                     ].map((heading) => (
                                         <th
                                             key={heading}
-                                            className="p-3 font-medium"
+                                            className="px-3 py-2 font-semibold"
                                         >
                                             {heading}
                                         </th>
@@ -346,45 +349,45 @@ export default function FusionValidation({
 
                             </thead>
 
-                            <tbody>
+                            <tbody className="divide-y divide-[#262626]">
 
                                 {experiments.map((item) => (
 
                                     <tr
                                         key={item.scenario_id}
-                                        className="border-b border-slate-800 hover:bg-slate-800/40"
+                                        className="transition-colors hover:bg-[#1C1C1C]"
                                     >
 
-                                        <td className="p-3 font-medium text-white">
+                                        <td className="px-3 py-2 font-medium text-[#E8E8E8]">
                                             {item.label}
                                         </td>
 
-                                        <td className="p-3 font-mono text-cyan-400">
+                                        <td className="px-3 py-2 font-mono tabular-nums text-cyan-400">
                                             {formatNumber(
                                                 item.metrics.fused_rmse_km * 1000
                                             )}
                                         </td>
 
-                                        <td className="p-3 font-mono">
+                                        <td className="px-3 py-2 font-mono tabular-nums text-[#E8E8E8]">
                                             {formatNumber(
                                                 item.metrics.fused_velocity_rmse_km_s * 1000
                                             )}
                                         </td>
 
-                                        <td className="p-3 font-mono">
+                                        <td className="px-3 py-2 font-mono tabular-nums text-[#E8E8E8]">
                                             {formatNumber(
                                                 item.metrics.final_position_error_km * 1000
                                             )}
                                         </td>
 
-                                        <td className="p-3 font-mono">
+                                        <td className="px-3 py-2 font-mono tabular-nums text-[#E8E8E8]">
                                             {formatNumber(
                                                 item.metrics.final_uncertainty_km * 1000
                                             )}
                                         </td>
 
                                         <td
-                                            className={`p-3 font-mono ${item.metrics.improvement_percent >= 0
+                                            className={`px-3 py-2 font-mono tabular-nums ${item.metrics.improvement_percent >= 0
                                                 ? "text-emerald-400"
                                                 : "text-red-400"
                                                 }`}
@@ -394,25 +397,25 @@ export default function FusionValidation({
                                             )}%
                                         </td>
 
-                                        <td className="p-3 font-mono">
+                                        <td className="px-3 py-2 font-mono tabular-nums text-[#E8E8E8]">
                                             {item.measurement_updates}/
                                             {item.total_samples}
                                         </td>
 
-                                        <td className="p-3">
+                                        <td className="px-3 py-2">
 
                                             {item.validation.passed ? (
-                                                <span className="flex items-center gap-1 text-emerald-400">
+                                                <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-500/35 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
 
-                                                    <CheckCircle2 size={14} />
+                                                    <CheckCircle2 size={11} />
 
                                                     PASS
 
                                                 </span>
                                             ) : (
-                                                <span className="flex items-center gap-1 text-red-400">
+                                                <span className="inline-flex items-center gap-1 rounded-sm border border-red-500/35 bg-red-500/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-400">
 
-                                                    <AlertTriangle size={14} />
+                                                    <AlertTriangle size={11} />
 
                                                     FAIL
 
@@ -430,9 +433,9 @@ export default function FusionValidation({
 
                     </div>
 
-                    <div className="min-w-0 rounded-lg border border-slate-800 p-3">
+                    <div className="min-w-0 rounded border border-[#303030] bg-[#101010] p-3.5">
 
-                        <h3 className="text-sm font-semibold text-white">
+                        <h3 className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                             Position RMSE comparison
                         </h3>
 
@@ -471,11 +474,19 @@ export default function FusionValidation({
                                 autosize: true,
                                 height: 400,
                                 barmode: "group",
-                                paper_bgcolor: "#111827",
-                                plot_bgcolor: "#111827",
+                                paper_bgcolor: "#101010",
+                                plot_bgcolor: "#101010",
                                 font: {
-                                    color: "#cbd5e1",
+                                    color: "#E8E8E8",
                                     size: 11,
+                                },
+                                hoverlabel: {
+                                    bgcolor: "#101010",
+                                    bordercolor: "#303030",
+                                    font: {
+                                        color: "#E8E8E8",
+                                        size: 11,
+                                    },
                                 },
                                 margin: {
                                     l: 65,
@@ -486,16 +497,24 @@ export default function FusionValidation({
                                 xaxis: {
                                     tickangle: -25,
                                     automargin: true,
+                                    gridcolor: "#262626",
+                                    color: "#A3A3A3",
                                 },
                                 yaxis: {
                                     title: {
                                         text: "Position RMSE (m)",
                                     },
-                                    gridcolor: "#263244",
+                                    gridcolor: "#262626",
+                                    zerolinecolor: "#383838",
+                                    color: "#A3A3A3",
                                     rangemode: "tozero",
                                 },
                                 legend: {
                                     orientation: "h",
+                                    font: {
+                                        color: "#E8E8E8",
+                                        size: 11,
+                                    },
                                 },
                             }}
                             config={{
@@ -513,38 +532,37 @@ export default function FusionValidation({
 
                     <div>
 
-                        <div className="mb-3 flex items-center gap-2">
+                        <div className="mb-2.5 flex items-center gap-2">
 
                             <ShieldCheck
-                                size={18}
-                                className="text-cyan-400"
+                                size={15}
+                                className="text-[#C48A42]"
                             />
 
-                            <h3 className="text-sm font-semibold text-white">
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                                 Numerical consistency checks
                             </h3>
 
                         </div>
 
-                        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-2.5 lg:grid-cols-2">
 
                             {experiments.map((item) => (
 
                                 <details
                                     key={item.scenario_id}
-                                    className="rounded-lg border border-slate-800 bg-[#080e1a] p-3"
+                                    className="rounded border border-[#303030] bg-[#101010] p-3"
                                 >
 
-                                    <summary className="cursor-pointer text-sm text-slate-200">
+                                    <summary className="flex cursor-pointer items-center justify-between text-xs font-medium text-[#E8E8E8]">
 
-                                        {item.label} —{" "}
+                                        <span>{item.label}</span>
 
                                         <span
-                                            className={
-                                                item.validation.passed
-                                                    ? "text-emerald-400"
-                                                    : "text-red-400"
-                                            }
+                                            className={`font-mono text-[10px] font-semibold ${item.validation.passed
+                                                ? "text-emerald-400"
+                                                : "text-red-400"
+                                                }`}
                                         >
                                             {item.validation.passed
                                                 ? "PASS"
@@ -553,7 +571,7 @@ export default function FusionValidation({
 
                                     </summary>
 
-                                    <div className="mt-3 space-y-2">
+                                    <div className="mt-2.5 space-y-1.5 border-t border-[#262626] pt-2">
 
                                         {Object.entries(
                                             item.validation.checks
@@ -561,18 +579,18 @@ export default function FusionValidation({
 
                                             <div
                                                 key={check}
-                                                className="flex items-center gap-2 text-xs text-slate-400"
+                                                className="flex items-center gap-2 text-xs text-[#A3A3A3]"
                                             >
 
                                                 {valid ? (
                                                     <CheckCircle2
-                                                        size={14}
-                                                        className="text-emerald-400"
+                                                        size={13}
+                                                        className="shrink-0 text-emerald-400"
                                                     />
                                                 ) : (
                                                     <AlertTriangle
-                                                        size={14}
-                                                        className="text-red-400"
+                                                        size={13}
+                                                        className="shrink-0 text-red-400"
                                                     />
                                                 )}
 
@@ -593,7 +611,7 @@ export default function FusionValidation({
                 </>
             )}
 
-            <p className="text-xs leading-relaxed text-slate-500">
+            <p className="border-t border-[#303030] pt-2.5 text-xs leading-relaxed text-[#737373]">
                 Controlled simulation results are evaluated against
                 the SGP4 reference trajectory. Passing numerical
                 checks does not establish physical sensor accuracy.

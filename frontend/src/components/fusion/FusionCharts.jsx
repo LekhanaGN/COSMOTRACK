@@ -18,23 +18,40 @@ const COLORS = {
     radar: "#34d399",
     optical: "#c084fc",
     uncertainty: "#a78bfa",
-    grid: "#263244",
+    grid: "#262626",
 };
 
 const AXIS = {
     gridcolor: COLORS.grid,
-    zerolinecolor: COLORS.grid,
-    color: "#94a3b8",
+    zerolinecolor: "#383838",
+    linecolor: "#303030",
+    color: "#A3A3A3",
+    tickfont: {
+        color: "#A3A3A3",
+        size: 11,
+    },
+    titlefont: {
+        color: "#E8E8E8",
+        size: 11,
+    },
     automargin: true,
 };
 
 const BASE_LAYOUT = {
     autosize: true,
-    paper_bgcolor: "#111827",
-    plot_bgcolor: "#111827",
+    paper_bgcolor: "#161616",
+    plot_bgcolor: "#101010",
     font: {
-        color: "#cbd5e1",
+        color: "#E8E8E8",
         size: 11,
+    },
+    hoverlabel: {
+        bgcolor: "#101010",
+        bordercolor: "#303030",
+        font: {
+            color: "#E8E8E8",
+            size: 11,
+        },
     },
     margin: {
         l: 65,
@@ -46,6 +63,10 @@ const BASE_LAYOUT = {
         orientation: "h",
         x: 0,
         y: -0.25,
+        font: {
+            color: "#E8E8E8",
+            size: 11,
+        },
     },
     hovermode: "x unified",
 };
@@ -98,17 +119,19 @@ function Chart({
     extraLayout = {},
 }) {
     return (
-        <div className="min-w-0 rounded-xl border border-slate-800 bg-[#111827] p-4">
+        <div className="min-w-0 rounded border border-[#303030] bg-[#161616] p-3.5">
 
-            <h3 className="text-sm font-semibold text-white">
-                {title}
-            </h3>
+            <div className="mb-2.5 border-b border-[#303030] pb-2">
+                <h3 className="text-xs font-semibold tracking-tight text-[#E8E8E8]">
+                    {title}
+                </h3>
 
-            {description && (
-                <p className="mt-1 text-xs text-slate-500">
-                    {description}
-                </p>
-            )}
+                {description && (
+                    <p className="mt-0.5 text-[11px] text-[#737373]">
+                        {description}
+                    </p>
+                )}
+            </div>
 
             <Plot
                 data={traces}
@@ -143,16 +166,15 @@ function Chart({
 
 function Section({ icon: Icon, title, children }) {
     return (
-        <section className="space-y-4">
+        <section className="space-y-3">
 
             <div className="flex items-center gap-2">
 
-                <Icon
-                    size={19}
-                    className="text-cyan-400"
-                />
+                <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                    <Icon size={14} />
+                </div>
 
-                <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+                <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E8E8E8]">
                     {title}
                 </h2>
 
@@ -367,7 +389,7 @@ function TrajectoryChart({ rows }) {
                 hovermode: "closest",
                 scene: {
                     aspectmode: "data",
-                    bgcolor: "#111827",
+                    bgcolor: "#101010",
                     xaxis: {
                         ...AXIS,
                         title: { text: "X (km)" },
@@ -729,20 +751,20 @@ export default function FusionCharts({ result }) {
                     ))}
                 </Section>
             ) : (
-                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-400">
+                <div className="rounded border border-amber-500/35 bg-amber-500/10 p-3.5 text-xs text-amber-300">
                     Synchronised sensor measurements are unavailable.
                     Update backend/fusion.py and run a new experiment.
                 </div>
             )}
 
-            <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-[#111827] p-4">
+            <div className="flex items-start gap-2.5 rounded border border-[#303030] bg-[#161616] p-3.5">
 
                 <Telescope
-                    size={20}
-                    className="shrink-0 text-cyan-400"
+                    size={16}
+                    className="mt-0.5 shrink-0 text-[#C48A42]"
                 />
 
-                <p className="text-xs leading-relaxed text-slate-400">
+                <p className="text-xs leading-relaxed text-[#A3A3A3]">
                     All measurements are simulated. Missing observations
                     are preserved as gaps. Measurement residuals are
                     differences from the SGP4 reference, not EKF

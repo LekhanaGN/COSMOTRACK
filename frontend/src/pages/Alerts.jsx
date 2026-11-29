@@ -51,39 +51,41 @@ export default function Alerts() {
     });
 
     const controlStyle =
-        "rounded-lg border border-slate-700 bg-[#0b1322] px-4 py-3 text-sm text-slate-300 outline-none focus:border-cyan-500";
+        "rounded border border-[#303030] bg-[#101010] px-3 py-2 text-xs font-medium text-[#E8E8E8] outline-none transition placeholder:text-[#737373] hover:border-[#454545] focus:border-[#C48A42]";
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
 
-            <div>
+            <div className="border-b border-[#303030] pb-3.5">
 
-                <p className="text-[10px] tracking-[0.25em] text-cyan-400">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C48A42]">
                     COMMAND CENTRE / ALERTS
                 </p>
 
-                <h1 className="mt-2 text-3xl font-bold">
+                <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#E8E8E8]">
                     Alert Centre
                 </h1>
 
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-1 text-xs text-[#A3A3A3]">
                     Unified conjunction and anomaly intelligence
                 </p>
 
             </div>
 
             {error && (
-                <p className="rounded border border-red-900 bg-red-950/20 p-4 text-sm text-red-400">
-                    {error}
-                </p>
+                <div className="flex items-center gap-2 rounded border border-red-500/35 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300">
+                    <AlertTriangle size={15} className="shrink-0 text-red-400" />
+                    <span>{error}</span>
+                </div>
             )}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
                 <StatCard
                     title="Total Alerts"
                     value={feed?.total_alerts}
                     icon={Bell}
+                    color="#C48A42"
                 />
 
                 <StatCard
@@ -109,15 +111,15 @@ export default function Alerts() {
 
             </div>
 
-            <section className="rounded-xl border border-slate-800 bg-[#111b2d] p-5">
+            <section className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
 
-                    <div className="relative min-w-48 flex-1">
+                    <div className="relative min-w-52 flex-1">
 
                         <Search
-                            size={17}
-                            className="absolute left-3 top-3.5 text-slate-500"
+                            size={14}
+                            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#737373]"
                         />
 
                         <input
@@ -127,7 +129,7 @@ export default function Alerts() {
                             }
                             placeholder="Search alerts or NORAD ID..."
                             aria-label="Search alerts"
-                            className={`${controlStyle} w-full pl-10`}
+                            className={`${controlStyle} w-full pl-8`}
                         />
 
                     </div>
@@ -162,13 +164,15 @@ export default function Alerts() {
 
                 </div>
 
-                <p className="my-5 text-xs text-slate-500">
-                    {loading && !mission
-                        ? "Loading alerts..."
-                        : `Showing ${filtered.length} of ${alerts.length} loaded alerts`}
-                </p>
+                <div className="my-3.5 flex items-center justify-between border-b border-[#303030] pb-2.5 font-mono text-[11px] tabular-nums text-[#A3A3A3]">
+                    <span>
+                        {loading && !mission
+                            ? "Loading alerts..."
+                            : `Showing ${filtered.length} of ${alerts.length} loaded alerts`}
+                    </span>
+                </div>
 
-                <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
 
                     {filtered.map((alert, index) => (
                         <AlertCard
@@ -180,9 +184,9 @@ export default function Alerts() {
                 </div>
 
                 {!loading && filtered.length === 0 && (
-                    <p className="py-12 text-center text-sm text-slate-500">
+                    <div className="rounded border border-[#303030] bg-[#101010] py-10 text-center text-xs text-[#737373]">
                         No alerts match the selected filters.
-                    </p>
+                    </div>
                 )}
 
             </section>
