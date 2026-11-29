@@ -13,6 +13,7 @@ import Header from "./components/Header";
 import Overview from "./pages/Overview";
 import Alerts from "./pages/Alerts";
 import Placeholder from "./pages/Placeholder";
+import Tracking from "./pages/Tracking";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -43,11 +44,7 @@ export default function App() {
             <Route
               path="/tracking"
               element={
-                <Placeholder
-                  title="Satellite Tracking"
-                  description="Interactive 3D orbital surveillance and real catalogue propagation."
-                  phase="9.3"
-                />
+                <Tracking />
               }
             />
 
