@@ -14,6 +14,7 @@ import Overview from "./pages/Overview";
 import Alerts from "./pages/Alerts";
 import Placeholder from "./pages/Placeholder";
 import Tracking from "./pages/Tracking";
+import Fusion from "./pages/Fusion";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -43,20 +44,12 @@ export default function App() {
 
             <Route
               path="/tracking"
-              element={
-                <Tracking />
-              }
+              element={<Tracking />}
             />
 
             <Route
               path="/fusion"
-              element={
-                <Placeholder
-                  title="Sensor Fusion"
-                  description="LiDAR, radar and optical measurements with Extended Kalman Filter estimation."
-                  phase="9.4"
-                />
-              }
+              element={<Fusion />}
             />
 
             <Route
