@@ -12,7 +12,9 @@ import Header from "./components/Header";
 
 import Overview from "./pages/Overview";
 import Alerts from "./pages/Alerts";
-import Placeholder from "./pages/Placeholder";
+import Conjunctions from "./pages/Conjunctions";
+import Anomalies from "./pages/Anomalies";
+import Scheduler from "./pages/Scheduler";
 import Tracking from "./pages/Tracking";
 import Fusion from "./pages/Fusion";
 
@@ -54,35 +56,17 @@ export default function App() {
 
             <Route
               path="/conjunctions"
-              element={
-                <Placeholder
-                  title="Conjunction Assessment"
-                  description="Predictive close-approach screening and distance-based collision risk assessment."
-                  phase="9.5"
-                />
-              }
+              element={<Conjunctions />}
             />
 
             <Route
               path="/anomalies"
-              element={
-                <Placeholder
-                  title="AI Anomaly Detection"
-                  description="Hybrid Isolation Forest and statistical residual analysis."
-                  phase="9.6"
-                />
-              }
+              element={<Anomalies />}
             />
 
             <Route
               path="/scheduler"
-              element={
-                <Placeholder
-                  title="Sensor Scheduler"
-                  description="Autonomous risk-prioritised observation planning."
-                  phase="9.7"
-                />
-              }
+              element={<Scheduler />}
             />
 
             <Route
