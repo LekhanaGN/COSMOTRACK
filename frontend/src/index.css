@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, Arial, sans-serif;
-  color: #e2e8f0;
-  background: #080e1a;
+  color-scheme: dark;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #E8E8E8;
+  background: #080808;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -18,6 +19,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #080808;
+  color: #E8E8E8;
 }
 
 #root {
@@ -29,21 +32,30 @@ button {
   cursor: pointer;
 }
 
+select option {
+  background-color: #161616;
+  color: #E8E8E8;
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #080e1a;
+  background: #080808;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 8px;
+  background: #303030;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #454545;
 }
 
 ::selection {
-  background: #0891b2;
-  color: white;
+  background: #9B6B35;
+  color: #E8E8E8;
 }

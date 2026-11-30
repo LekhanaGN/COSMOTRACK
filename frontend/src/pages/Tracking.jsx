@@ -36,21 +36,21 @@ export default function Tracking() {
         (noradId === 25544 ? "ISS" : "Selected object");
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
 
             {/* PAGE HEADER */}
 
-            <section>
+            <section className="border-b border-[#303030] pb-3.5">
 
-                <p className="text-[10px] font-semibold tracking-[0.25em] text-cyan-400">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C48A42]">
                     COMMAND CENTRE / TRACKING
                 </p>
 
-                <h1 className="mt-2 text-3xl font-bold">
+                <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#E8E8E8]">
                     Satellite Tracking
                 </h1>
 
-                <p className="mt-2 text-sm text-slate-400">
+                <p className="mt-1 text-xs text-[#A3A3A3]">
                     Three-dimensional orbital surveillance
                     and catalogue intelligence
                 </p>
@@ -59,7 +59,7 @@ export default function Tracking() {
 
             {/* STATISTICS */}
 
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
                 <StatCard
                     title="Catalogue Objects"
@@ -97,24 +97,23 @@ export default function Tracking() {
 
             {/* EARTH VISUALISATION */}
 
-            <section className="overflow-hidden rounded-xl border border-slate-800 bg-[#111b2d]">
+            <section className="overflow-hidden rounded border border-[#303030] bg-[#161616]">
 
-                <div className="flex items-center justify-between border-b border-slate-800 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#303030] px-4 py-3">
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
 
-                        <Globe2
-                            size={22}
-                            className="text-cyan-400"
-                        />
+                        <div className="flex h-7 w-7 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                            <Globe2 size={15} />
+                        </div>
 
                         <div>
 
-                            <h2 className="font-semibold">
+                            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                                 3D Orbital Surveillance
                             </h2>
 
-                            <p className="mt-1 text-xs text-slate-500">
+                            <p className="mt-0.5 text-[11px] text-[#737373]">
                                 Real-time propagated orbital surveillance
                             </p>
 
@@ -122,7 +121,7 @@ export default function Tracking() {
 
                     </div>
 
-                    <span className="rounded border border-cyan-900 bg-cyan-950/30 px-3 py-1 text-[10px] tracking-widest text-cyan-400">
+                    <span className="rounded-sm border border-[#9B6B35]/60 bg-[#302419] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-[#C48A42]">
                         3D VIEW
                     </span>
 
@@ -138,42 +137,42 @@ export default function Tracking() {
 
             {/* VISUALISATION LEGEND */}
 
-            <section className="rounded-xl border border-slate-800 bg-[#111b2d] p-5">
+            <section className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                <h2 className="mb-4 font-semibold">
+                <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                     Orbital Object Legend
                 </h2>
 
-                <div className="flex flex-wrap gap-6 text-xs text-slate-400">
+                <div className="flex flex-wrap gap-2.5 text-xs text-[#E8E8E8]">
 
-                    <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-cyan-400" />
+                    <div className="flex items-center gap-2 rounded-sm border border-[#303030] bg-[#101010] px-2.5 py-1">
+                        <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
                         Active Satellite
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-emerald-400" />
+                    <div className="flex items-center gap-2 rounded-sm border border-[#303030] bg-[#101010] px-2.5 py-1">
+                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                         Space Station
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-orange-400" />
+                    <div className="flex items-center gap-2 rounded-sm border border-[#303030] bg-[#101010] px-2.5 py-1">
+                        <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
                         Space Debris
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <span className="h-3 w-3 rounded-full bg-purple-400" />
+                    <div className="flex items-center gap-2 rounded-sm border border-[#303030] bg-[#101010] px-2.5 py-1">
+                        <span className="h-2.5 w-2.5 rounded-full bg-purple-400" />
                         Ground Station
                     </div>
 
-                    <div className="flex items-center gap-2">
-                        <span className="h-0.5 w-6 bg-yellow-400" />
+                    <div className="flex items-center gap-2 rounded-sm border border-[#303030] bg-[#101010] px-2.5 py-1">
+                        <span className="h-0.5 w-5 bg-yellow-400" />
                         Predicted Orbital Trajectory
                     </div>
 
                 </div>
 
-                <p className="mt-5 text-xs text-slate-500">
+                <p className="mt-3.5 border-t border-[#303030] pt-2.5 text-xs leading-relaxed text-[#737373]">
                     Orbital positions are propagated from CelesTrak
                     catalogue data using Skyfield and SGP4.
                     Positions are refreshed automatically.

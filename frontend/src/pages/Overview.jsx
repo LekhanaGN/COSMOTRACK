@@ -31,22 +31,24 @@ export default function Overview() {
 
     if (!mission) {
         return (
-            <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
+            <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3 rounded border border-[#303030] bg-[#161616] p-8">
 
                 {error ? (
                     <>
-                        <AlertTriangle size={40} className="text-red-400" />
+                        <div className="flex h-10 w-10 items-center justify-center rounded border border-red-500/35 bg-red-500/10 text-red-400">
+                            <AlertTriangle size={20} />
+                        </div>
 
-                        <p className="text-red-400">{error}</p>
+                        <p className="text-xs font-medium text-red-400">{error}</p>
                     </>
                 ) : (
                     <>
                         <LoaderCircle
-                            size={40}
-                            className="animate-spin text-cyan-400"
+                            size={28}
+                            className="animate-spin text-[#C48A42]"
                         />
 
-                        <p className="text-slate-400">
+                        <p className="text-xs text-[#A3A3A3]">
                             Initialising mission intelligence...
                         </p>
                     </>
@@ -73,31 +75,31 @@ export default function Overview() {
         mission.scheduler?.total_scheduled;
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
 
-            <section className="flex flex-wrap items-center justify-between gap-4">
+            <section className="flex flex-wrap items-end justify-between gap-4 border-b border-[#303030] pb-3.5">
 
                 <div>
 
-                    <p className="text-[10px] font-semibold tracking-[0.25em] text-cyan-400">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C48A42]">
                         COMMAND CENTRE / OVERVIEW
                     </p>
 
-                    <h1 className="mt-2 text-3xl font-bold text-slate-100">
+                    <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#E8E8E8]">
                         Mission Overview
                     </h1>
 
-                    <p className="mt-2 text-sm text-slate-400">
+                    <p className="mt-1 text-xs text-[#A3A3A3]">
                         Integrated space surveillance and predictive orbital intelligence
                     </p>
 
                 </div>
 
-                <div className="text-right text-xs text-slate-500">
+                <div className="flex flex-col items-start gap-0.5 rounded border border-[#303030] bg-[#161616] px-3 py-1.5 text-right font-mono text-[11px] tabular-nums text-[#A3A3A3] sm:items-end">
 
-                    <p>{hours}-hour planning horizon</p>
+                    <p className="text-[#E8E8E8]">{hours}-hour planning horizon</p>
 
-                    <p className="mt-1">
+                    <p className="text-[#737373]">
                         {loading
                             ? "Updating mission..."
                             : lastUpdated
@@ -110,20 +112,22 @@ export default function Overview() {
             </section>
 
             {error && (
-                <div className="rounded-lg border border-red-900 bg-red-950/20 p-4 text-sm text-red-400">
-                    Refresh failed: {error}. Displaying previously received data.
+                <div className="flex items-center gap-2 rounded border border-red-500/35 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300">
+                    <AlertTriangle size={15} className="shrink-0 text-red-400" />
+                    <span>Refresh failed: {error}. Displaying previously received data.</span>
                 </div>
             )}
 
-            <div className="rounded-lg border border-cyan-900/60 bg-cyan-950/10 px-4 py-3 text-xs text-cyan-300">
-
-                {mode === "demo"
-                    ? "DEMO MODE — Real orbital catalogue with simulated sensor measurements and anomaly scenarios."
-                    : "CATALOGUE MODE — Catalogue-based orbital assessment. Sensor operations remain simulated."}
-
+            <div className="flex items-center gap-2.5 rounded border border-[#9B6B35]/50 bg-[#302419] px-3.5 py-2 text-xs font-medium text-[#E8E8E8]">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C48A42]" />
+                <span>
+                    {mode === "demo"
+                        ? "DEMO MODE — Real orbital catalogue with simulated sensor measurements and anomaly scenarios."
+                        : "CATALOGUE MODE — Catalogue-based orbital assessment. Sensor operations remain simulated."}
+                </span>
             </div>
 
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <section className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
 
                 <StatCard
                     title="Tracked Objects"
@@ -159,44 +163,48 @@ export default function Overview() {
 
             </section>
 
-            <section className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+            <section className="grid grid-cols-1 gap-4 xl:grid-cols-3">
 
-                <div className="space-y-6 xl:col-span-2">
+                <div className="space-y-4 xl:col-span-2">
 
-                    <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#111b2d]">
+                    <div className="overflow-hidden rounded border border-[#303030] bg-[#161616]">
 
-                        <div className="flex items-center justify-between border-b border-slate-800 p-5">
+                        <div className="flex items-center justify-between border-b border-[#303030] px-4 py-3">
 
-                            <div className="flex items-center gap-3">
-                                <Globe2 size={20} className="text-cyan-400" />
-                                <h2 className="font-semibold">
+                            <div className="flex items-center gap-2">
+                                <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                                    <Globe2 size={14} />
+                                </div>
+                                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                                     Orbital Surveillance
                                 </h2>
                             </div>
 
                             <Link
                                 to="/tracking"
-                                className="flex items-center gap-2 text-xs text-cyan-400"
+                                className="inline-flex items-center gap-1.5 rounded border border-[#9B6B35]/60 bg-[#302419] px-2.5 py-1 text-xs font-medium text-[#C48A42] transition hover:bg-[#9B6B35] hover:text-[#080808]"
                             >
                                 Open Tracking
-                                <ArrowRight size={14} />
+                                <ArrowRight size={12} />
                             </Link>
 
                         </div>
 
-                        <div className="flex min-h-80 flex-col items-center justify-center gap-4 bg-[#060c17] p-6">
+                        <div className="flex min-h-60 flex-col items-center justify-center gap-2.5 bg-[#101010] p-5">
 
-                            <Globe2
-                                size={110}
-                                strokeWidth={0.7}
-                                className="text-cyan-800"
-                            />
+                            <div className="flex h-16 w-16 items-center justify-center rounded border border-[#303030] bg-[#161616]">
+                                <Globe2
+                                    size={36}
+                                    strokeWidth={1.2}
+                                    className="text-[#C48A42]"
+                                />
+                            </div>
 
-                            <p className="text-sm text-slate-400">
+                            <p className="text-xs font-medium text-[#E8E8E8]">
                                 Interactive 3D orbital visualisation
                             </p>
 
-                            <p className="text-xs text-slate-600">
+                            <p className="rounded-sm border border-[#303030] bg-[#161616] px-2.5 py-1 font-mono text-[10px] text-[#737373]">
                                 Cesium tracking module — Phase 9.3
                             </p>
 
@@ -204,94 +212,108 @@ export default function Overview() {
 
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-[#111b2d] p-5">
+                    <div className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                        <div className="mb-5 flex items-center gap-3">
+                        <div className="mb-3.5 flex items-center justify-between border-b border-[#303030] pb-2.5">
 
-                            <Activity size={20} className="text-cyan-400" />
+                            <div className="flex items-center gap-2">
+                                <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                                    <Activity size={14} />
+                                </div>
 
-                            <h2 className="font-semibold">
-                                Mission Alert Distribution
-                            </h2>
+                                <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
+                                    Mission Alert Distribution
+                                </h2>
+                            </div>
+
+                            <span className="font-mono text-[11px] tabular-nums text-[#A3A3A3]">
+                                Total: {mission.alert_feed?.total_alerts ?? 0}
+                            </span>
 
                         </div>
 
-                        {["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(
-                            (severity, index) => {
-                                const count =
-                                    mission.alert_feed?.severity_counts?.[severity] ?? 0;
+                        <div className="space-y-3">
+                            {["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(
+                                (severity, index) => {
+                                    const count =
+                                        mission.alert_feed?.severity_counts?.[severity] ?? 0;
 
-                                const total =
-                                    mission.alert_feed?.total_alerts || 1;
+                                    const total =
+                                        mission.alert_feed?.total_alerts || 1;
 
-                                const colors = [
-                                    "#f87171",
-                                    "#fb923c",
-                                    "#fbbf24",
-                                    "#60a5fa",
-                                ];
+                                    const colors = [
+                                        "#f87171",
+                                        "#fb923c",
+                                        "#fbbf24",
+                                        "#60a5fa",
+                                    ];
 
-                                return (
-                                    <div key={severity} className="mb-5">
+                                    return (
+                                        <div key={severity}>
 
-                                        <div className="mb-2 flex justify-between text-xs">
+                                            <div className="mb-1 flex items-center justify-between text-xs">
 
-                                            <span style={{ color: colors[index] }}>
-                                                {severity}
-                                            </span>
+                                                <span
+                                                    className="font-mono text-[11px] font-semibold tracking-wider"
+                                                    style={{ color: colors[index] }}
+                                                >
+                                                    {severity}
+                                                </span>
 
-                                            <span className="text-slate-400">
-                                                {count}
-                                            </span>
+                                                <span className="font-mono text-xs tabular-nums text-[#E8E8E8]">
+                                                    {count}
+                                                </span>
+
+                                            </div>
+
+                                            <div className="h-1.5 overflow-hidden rounded-sm bg-[#080808]">
+
+                                                <div
+                                                    className="h-full rounded-sm transition-all duration-300"
+                                                    style={{
+                                                        width: `${Math.min(100, (count / total) * 100)}%`,
+                                                        backgroundColor: colors[index],
+                                                    }}
+                                                />
+
+                                            </div>
 
                                         </div>
-
-                                        <div className="h-2 overflow-hidden rounded-full bg-slate-800">
-
-                                            <div
-                                                className="h-full rounded-full transition-all duration-500"
-                                                style={{
-                                                    width: `${Math.min(100, (count / total) * 100)}%`,
-                                                    backgroundColor: colors[index],
-                                                }}
-                                            />
-
-                                        </div>
-
-                                    </div>
-                                );
-                            }
-                        )}
+                                    );
+                                }
+                            )}
+                        </div>
 
                     </div>
 
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
 
                     <ModuleStatus modules={mission.module_status} />
 
-                    <section className="rounded-xl border border-slate-800 bg-[#111b2d] p-5">
+                    <section className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                        <div className="mb-4 flex items-center justify-between">
+                        <div className="mb-3 flex items-center justify-between border-b border-[#303030] pb-2.5">
 
-                            <h2 className="font-semibold">
+                            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                                 Mission Alerts
                             </h2>
 
                             <Link
                                 to="/alerts"
-                                className="text-xs text-cyan-400"
+                                className="inline-flex items-center gap-1 text-xs font-medium text-[#C48A42] transition hover:text-[#E8E8E8]"
                             >
                                 View all
+                                <ArrowRight size={12} />
                             </Link>
 
                         </div>
 
-                        <div className="max-h-[600px] space-y-3 overflow-y-auto">
+                        <div className="max-h-[560px] space-y-2.5 overflow-y-auto pr-1">
 
                             {alerts.length === 0 ? (
-                                <p className="py-5 text-center text-sm text-slate-500">
+                                <p className="rounded border border-[#303030] bg-[#101010] py-6 text-center text-xs text-[#737373]">
                                     No mission alerts available.
                                 </p>
                             ) : (
@@ -312,22 +334,27 @@ export default function Overview() {
             </section>
 
             {mission.warnings?.length > 0 && (
-                <section className="rounded-xl border border-amber-900 bg-amber-950/20 p-5">
+                <section className="rounded border border-amber-500/35 bg-amber-500/10 p-4">
 
-                    <h2 className="font-semibold text-amber-400">
-                        Mission Warnings
-                    </h2>
+                    <div className="flex items-center gap-2 text-amber-300">
+                        <AlertTriangle size={15} />
+                        <h2 className="text-xs font-semibold uppercase tracking-wider">
+                            Mission Warnings
+                        </h2>
+                    </div>
 
-                    {mission.warnings.map((warning, index) => (
-                        <p
-                            key={index}
-                            className="mt-2 text-xs text-amber-300"
-                        >
-                            {typeof warning === "string"
-                                ? warning
-                                : JSON.stringify(warning)}
-                        </p>
-                    ))}
+                    <div className="mt-2 space-y-1">
+                        {mission.warnings.map((warning, index) => (
+                            <p
+                                key={index}
+                                className="text-xs leading-relaxed text-amber-200/90"
+                            >
+                                {typeof warning === "string"
+                                    ? warning
+                                    : JSON.stringify(warning)}
+                            </p>
+                        ))}
+                    </div>
 
                 </section>
             )}

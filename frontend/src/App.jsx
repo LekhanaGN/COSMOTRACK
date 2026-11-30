@@ -22,7 +22,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#080e1a] text-slate-200">
+    <div className="min-h-screen bg-[#080808] text-[#E8E8E8]">
 
       <Sidebar
         open={sidebarOpen}
@@ -35,7 +35,7 @@ export default function App() {
           onMenuClick={() => setSidebarOpen(true)}
         />
 
-        <main className="flex-1 p-4 md:p-6">
+        <main className="mx-auto w-full max-w-[1600px] flex-1 p-3.5 md:p-5">
 
           <Routes>
 
@@ -83,11 +83,11 @@ export default function App() {
 
         </main>
 
-        <footer className="border-t border-slate-800 px-6 py-4 text-[10px] tracking-wide text-slate-500">
-
-          COSMOTRACK v1.0.0 | SPACE DOMAIN AWARENESS |
-          TECHNOLOGY DEMONSTRATOR
-
+        <footer className="border-t border-[#303030] bg-[#101010] px-4 py-3 md:px-5">
+          <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#737373]">
+            <span>COSMOTRACK v1.0.0 | SPACE DOMAIN AWARENESS</span>
+            <span>TECHNOLOGY DEMONSTRATOR</span>
+          </div>
         </footer>
 
       </div>

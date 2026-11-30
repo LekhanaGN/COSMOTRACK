@@ -6,10 +6,10 @@ import {
 } from "lucide-react";
 
 const severityStyles = {
-    CRITICAL: "border-red-900 bg-red-950/20 text-red-400",
-    HIGH: "border-orange-900 bg-orange-950/20 text-orange-400",
-    MEDIUM: "border-amber-900 bg-amber-950/20 text-amber-400",
-    LOW: "border-blue-900 bg-blue-950/20 text-blue-400",
+    CRITICAL: "border-red-500/35 bg-red-500/10 text-red-400",
+    HIGH: "border-orange-500/35 bg-orange-500/10 text-orange-400",
+    MEDIUM: "border-amber-500/35 bg-amber-500/10 text-amber-400",
+    LOW: "border-blue-500/35 bg-blue-500/10 text-blue-400",
 };
 
 export default function AlertCard({ alert }) {
@@ -20,7 +20,7 @@ export default function AlertCard({ alert }) {
 
     const style =
         severityStyles[alert.severity] ||
-        "border-slate-700 bg-slate-800 text-slate-400";
+        "border-[#303030] bg-[#1C1C1C] text-[#A3A3A3]";
 
     const timestamp = alert.timestamp
         ? new Date(alert.timestamp)
@@ -32,55 +32,55 @@ export default function AlertCard({ alert }) {
             : "Time unavailable";
 
     return (
-        <article className="rounded-lg border border-slate-800 bg-[#0b1322] p-4 transition hover:border-slate-600">
+        <article className="rounded border border-[#303030] bg-[#101010] p-3.5 transition-colors hover:border-[#454545] hover:bg-[#161616]">
 
             <div className="flex items-start gap-3">
 
-                <div className={`rounded-lg border p-2 ${style}`}>
-                    <Icon size={19} />
+                <div className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border ${style}`}>
+                    <Icon size={15} />
                 </div>
 
                 <div className="min-w-0 flex-1">
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
 
-                        <span className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${style}`}>
+                        <span className={`rounded-sm border px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider ${style}`}>
                             {alert.severity}
                         </span>
 
-                        <span className="text-[10px] tracking-wider text-slate-500">
+                        <span className="rounded-sm border border-[#303030] bg-[#1C1C1C] px-1.5 py-0.5 text-[10px] font-medium tracking-wider text-[#A3A3A3]">
                             {alert.category}
                         </span>
 
                         {alert.simulated && (
-                            <span className="rounded bg-purple-950 px-2 py-0.5 text-[10px] text-purple-400">
+                            <span className="rounded-sm border border-purple-500/30 bg-purple-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-purple-300">
                                 SIMULATED
                             </span>
                         )}
 
                     </div>
 
-                    <h3 className="mt-2 text-sm font-semibold text-slate-200">
+                    <h3 className="mt-2 text-xs font-semibold leading-snug text-[#E8E8E8]">
                         {alert.title}
                     </h3>
 
-                    <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
                         {alert.description}
                     </p>
 
-                    <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-500">
-                        <Clock size={13} />
-                        {alert.timestamp_type || "Time"}: {formattedTime}
+                    <div className="mt-2 flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-[#737373]">
+                        <Clock size={12} className="shrink-0 text-[#737373]" />
+                        <span>{alert.timestamp_type || "Time"}: {formattedTime}</span>
                     </div>
 
                     {alert.recommended_action && (
-                        <div className="mt-3 rounded border border-slate-800 bg-slate-900 p-3 text-xs">
+                        <div className="mt-2.5 rounded-sm border border-[#303030] bg-[#161616] px-3 py-2 text-xs">
 
-                            <span className="font-medium text-cyan-400">
-                                Recommended action:
+                            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#C48A42]">
+                                Recommended action
                             </span>
 
-                            <p className="mt-1 text-slate-400">
+                            <p className="mt-1 leading-relaxed text-[#A3A3A3]">
                                 {alert.recommended_action}
                             </p>
 

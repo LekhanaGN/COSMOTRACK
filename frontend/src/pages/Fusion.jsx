@@ -31,20 +31,20 @@ import {
 } from "../utils/fusion";
 
 const INPUT_CLASS =
-    "w-full rounded-lg border border-slate-700 bg-[#080e1a] px-3 py-2.5 text-sm text-slate-200 outline-none transition focus:border-cyan-500 disabled:opacity-50";
+    "w-full rounded border border-[#303030] bg-[#101010] px-2.5 py-2 text-xs font-medium text-[#E8E8E8] outline-none transition hover:border-[#454545] focus:border-[#C48A42] disabled:opacity-50";
 
 function Field({ label, children, hint }) {
     return (
         <label className="block">
 
-            <span className="mb-2 block text-xs font-medium text-slate-400">
+            <span className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-[#A3A3A3]">
                 {label}
             </span>
 
             {children}
 
             {hint && (
-                <span className="mt-1.5 block text-[10px] text-slate-500">
+                <span className="mt-1 block text-[10px] text-[#737373]">
                     {hint}
                 </span>
             )}
@@ -55,13 +55,13 @@ function Field({ label, children, hint }) {
 
 function DetailRow({ label, value }) {
     return (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 py-3 last:border-0">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#262626] py-2 last:border-0">
 
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-[#A3A3A3]">
                 {label}
             </span>
 
-            <span className="break-all text-right font-mono text-xs text-slate-200">
+            <span className="break-all text-right font-mono text-xs tabular-nums text-[#E8E8E8]">
                 {value ?? "—"}
             </span>
 
@@ -114,34 +114,34 @@ export default function Fusion() {
     const lastResult = result?.results?.at(-1);
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-4">
 
             {/* PAGE HEADER */}
 
-            <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#303030] pb-3.5">
 
                 <div>
 
-                    <div className="mb-2 flex items-center gap-2 text-xs uppercase tracking-widest text-cyan-400">
+                    <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#C48A42]">
 
-                        <Activity size={15} />
+                        <Activity size={13} />
 
                         Orbital Intelligence
 
                     </div>
 
-                    <h1 className="text-2xl font-bold text-white md:text-3xl">
+                    <h1 className="mt-1 text-xl font-semibold tracking-tight text-[#E8E8E8]">
                         Multi-Sensor Fusion
                     </h1>
 
-                    <p className="mt-2 text-sm text-slate-400">
+                    <p className="mt-1 text-xs text-[#A3A3A3]">
                         LiDAR, radar and optical observations with
                         Extended Kalman Filter orbital state estimation.
                     </p>
 
                 </div>
 
-                <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs font-medium text-amber-400">
+                <div className="rounded-sm border border-[#9B6B35]/60 bg-[#302419] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#C48A42]">
                     SIMULATION MODE
                 </div>
 
@@ -149,24 +149,23 @@ export default function Fusion() {
 
             {/* EXPERIMENT CONFIGURATION */}
 
-            <section className="rounded-xl border border-slate-800 bg-[#111827] p-5">
+            <section className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                <div className="mb-5 flex items-center gap-2">
+                <div className="mb-4 flex items-center gap-2 border-b border-[#303030] pb-2.5">
 
-                    <Settings2
-                        size={19}
-                        className="text-cyan-400"
-                    />
+                    <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                        <Settings2 size={14} />
+                    </div>
 
-                    <h2 className="font-semibold text-white">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                         Experiment configuration
                     </h2>
 
                 </div>
 
-                <div className="mb-5">
+                <div className="mb-4">
 
-                    <p className="mb-2 text-xs text-slate-400">
+                    <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-[#A3A3A3]">
                         Demonstration presets
                     </p>
 
@@ -183,9 +182,9 @@ export default function Fusion() {
                                     type="button"
                                     disabled={loading}
                                     onClick={() => applyPreset(preset)}
-                                    className={`rounded-lg border px-3 py-2 text-xs transition disabled:opacity-50 ${active
-                                        ? "border-cyan-500/50 bg-cyan-500/10 text-cyan-400"
-                                        : "border-slate-700 text-slate-400 hover:border-slate-500"
+                                    className={`rounded border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 ${active
+                                        ? "border-[#C48A42] bg-[#302419] text-[#E8E8E8]"
+                                        : "border-[#303030] bg-[#101010] text-[#A3A3A3] hover:border-[#454545] hover:text-[#E8E8E8]"
                                         }`}
                                 >
                                     {preset.label}
@@ -320,27 +319,27 @@ export default function Fusion() {
 
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-5 rounded-lg border border-slate-800 bg-[#080e1a] p-3">
+                <div className="mt-4 flex flex-wrap gap-5 rounded border border-[#303030] bg-[#101010] px-3.5 py-2">
 
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <div className="flex items-center gap-2 text-xs text-[#A3A3A3]">
 
-                        <Database size={15} className="text-cyan-400" />
+                        <Database size={13} className="text-[#C48A42]" />
 
                         Expected samples:
 
-                        <span className="font-mono text-white">
+                        <span className="font-mono font-semibold tabular-nums text-[#E8E8E8]">
                             {expectedSamples}
                         </span>
 
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <div className="flex items-center gap-2 text-xs text-[#A3A3A3]">
 
-                        <Radio size={15} className="text-cyan-400" />
+                        <Radio size={13} className="text-[#C48A42]" />
 
                         Configured channels:
 
-                        <span className="font-mono text-white">
+                        <span className="font-mono font-semibold tabular-nums text-[#E8E8E8]">
                             {activeChannels}/5
                         </span>
 
@@ -348,21 +347,21 @@ export default function Fusion() {
 
                 </div>
 
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-4 flex flex-wrap gap-2.5">
 
                     <button
                         type="button"
                         disabled={loading}
                         onClick={runExperiment}
-                        className="flex items-center gap-2 rounded-lg bg-cyan-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-500 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded border border-[#C48A42] bg-[#9B6B35] px-4 py-2 text-xs font-semibold tracking-wide text-[#E8E8E8] transition hover:bg-[#C48A42] hover:text-[#080808] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                         {loading ? (
                             <LoaderCircle
-                                size={18}
+                                size={15}
                                 className="animate-spin"
                             />
                         ) : (
-                            <Play size={18} />
+                            <Play size={15} />
                         )}
 
                         {loading
@@ -375,9 +374,9 @@ export default function Fusion() {
                         type="button"
                         disabled={loading}
                         onClick={resetConfig}
-                        className="flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-3 text-sm text-slate-300 hover:bg-slate-800 disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded border border-[#303030] bg-[#1C1C1C] px-3.5 py-2 text-xs font-medium text-[#E8E8E8] transition hover:border-[#9B6B35] hover:bg-[#252525] disabled:opacity-50"
                     >
-                        <RotateCcw size={16} />
+                        <RotateCcw size={13} />
 
                         Reset configuration
 
@@ -392,21 +391,21 @@ export default function Fusion() {
             {loading && (
                 <div
                     role="status"
-                    className="flex items-center gap-4 rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-5"
+                    className="flex items-center gap-3 rounded border border-[#9B6B35]/50 bg-[#302419] p-4"
                 >
 
                     <LoaderCircle
-                        size={28}
-                        className="shrink-0 animate-spin text-cyan-400"
+                        size={24}
+                        className="shrink-0 animate-spin text-[#C48A42]"
                     />
 
                     <div>
 
-                        <p className="font-medium text-cyan-400">
+                        <p className="text-xs font-semibold text-[#E8E8E8]">
                             Executing sensor fusion experiment
                         </p>
 
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-0.5 text-xs text-[#A3A3A3]">
                             Finding an observation window, generating
                             simulated measurements and estimating the
                             orbital state using the EKF.
@@ -422,17 +421,17 @@ export default function Fusion() {
             {error && (
                 <div
                     role="alert"
-                    className="flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
+                    className="flex items-start gap-2.5 rounded border border-red-500/35 bg-red-500/10 p-3.5"
                 >
 
                     <AlertTriangle
-                        size={20}
+                        size={18}
                         className="shrink-0 text-red-400"
                     />
 
                     <div>
 
-                        <p className="text-sm font-semibold text-red-400">
+                        <p className="text-xs font-semibold text-red-400">
                             Fusion experiment error
                         </p>
 
@@ -448,22 +447,22 @@ export default function Fusion() {
             {/* SUCCESS STATE */}
 
             {result && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
 
                     <div className="flex items-center gap-2">
 
                         <CheckCircle2
-                            size={20}
+                            size={17}
                             className="text-emerald-400"
                         />
 
-                        <span className="text-sm font-medium text-emerald-400">
+                        <span className="text-xs font-medium text-emerald-400">
                             Experiment completed — {result.name}
                         </span>
 
                     </div>
 
-                    <span className="font-mono text-xs text-slate-400">
+                    <span className="font-mono text-xs tabular-nums text-[#A3A3A3]">
                         API time:{" "}
                         {formatNumber(
                             experiment.responseTimeMs / 1000,
@@ -475,7 +474,7 @@ export default function Fusion() {
             )}
 
             {!loading && experiment && !result && (
-                <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-sm text-amber-400">
+                <div className="rounded border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-300">
                     The selected satellite has changed.
                     Run a new experiment to obtain its fusion results.
                 </div>
@@ -495,25 +494,24 @@ export default function Fusion() {
 
             <section>
 
-                <div className="mb-4 flex items-center gap-2">
+                <div className="mb-2 flex items-center gap-2">
 
-                    <Radio
-                        size={18}
-                        className="text-cyan-400"
-                    />
+                    <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                        <Radio size={14} />
+                    </div>
 
-                    <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-300">
+                    <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#E8E8E8]">
                         Configured sensor modalities
                     </h2>
 
                 </div>
 
-                <p className="mb-4 text-xs text-slate-500">
+                <p className="mb-3 text-xs text-[#737373]">
                     These cards reflect the current experiment controls,
                     not live hardware status or completed experiment measurements.
                 </p>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
 
                     {SENSOR_DEFINITIONS.map((sensor) => (
                         <SensorCard
@@ -530,18 +528,17 @@ export default function Fusion() {
 
             {/* EXPERIMENT DETAILS */}
 
-            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
 
-                <section className="rounded-xl border border-slate-800 bg-[#111827] p-5">
+                <section className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                    <div className="mb-3 flex items-center gap-2">
+                    <div className="mb-2.5 flex items-center gap-2 border-b border-[#303030] pb-2.5">
 
-                        <Satellite
-                            size={19}
-                            className="text-cyan-400"
-                        />
+                        <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                            <Satellite size={14} />
+                        </div>
 
-                        <h2 className="font-semibold text-white">
+                        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                             Fusion engine
                         </h2>
 
@@ -588,16 +585,15 @@ export default function Fusion() {
 
                 </section>
 
-                <section className="rounded-xl border border-slate-800 bg-[#111827] p-5">
+                <section className="rounded border border-[#303030] bg-[#161616] p-4">
 
-                    <div className="mb-3 flex items-center gap-2">
+                    <div className="mb-2.5 flex items-center gap-2 border-b border-[#303030] pb-2.5">
 
-                        <Clock
-                            size={19}
-                            className="text-cyan-400"
-                        />
+                        <div className="flex h-6 w-6 items-center justify-center rounded border border-[#9B6B35]/50 bg-[#302419] text-[#C48A42]">
+                            <Clock size={14} />
+                        </div>
 
-                        <h2 className="font-semibold text-white">
+                        <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#E8E8E8]">
                             Completed experiment details
                         </h2>
 
@@ -680,20 +676,20 @@ export default function Fusion() {
 
             {/* SCIENTIFIC DISCLAIMER */}
 
-            <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-[#111827] p-4">
+            <div className="flex items-start gap-2.5 rounded border border-[#303030] bg-[#161616] p-3.5">
 
                 <Info
-                    size={19}
-                    className="shrink-0 text-cyan-400"
+                    size={16}
+                    className="mt-0.5 shrink-0 text-[#C48A42]"
                 />
 
                 <div>
 
-                    <p className="text-xs font-semibold text-slate-300">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E8E8E8]">
                         Scientific interpretation
                     </p>
 
-                    <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                    <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
                         Sensor observations are simulated using assumed
                         Gaussian measurement noise. Estimation errors
                         are evaluated against a CelesTrak/SGP4 reference
